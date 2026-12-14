@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Awards &amp; Rewards — Galaxy Journey</title>
+
+  <!-- Google Font: Chakra Petch -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Shared Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Shared Twinkling Stars & Fast Light-Streak Background -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <div class="page-layer">
+    <!-- Top Mission Control Nav -->
+    <header class="top-bar">
+      <a href="home.html" class="brand-logo" title="Back to Mission Control">
+        <span class="brand-dot"></span>
+        <span>Galaxy Journey</span>
+      </a>
+
+      <div class="top-controls">
+        <a href="home.html" class="btn btn-icon">🏠 Home</a>
+        <a href="guide.html" class="btn btn-icon">📘 Guide</a>
+        <a href="play.html" class="btn btn-primary" style="padding: 0.45rem 0.95rem;">🚀 Play</a>
+        <button type="button" class="btn btn-icon" data-mute-toggle>🔊 Sound: ON</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Summary & Progress Card -->
+      <section class="card awards-summary">
+        <div class="awards-summary-top">
+          <div>
+            <span class="section-label">Pilot Honors</span>
+            <h1 class="pilot-title">Awards &amp; Rewards</h1>
+          </div>
+          <div class="rank-badge" id="awards-rank">⭐ Rank: Cadet</div>
+        </div>
+
+        <div class="awards-meta-row">
+          <span>Badges: <strong id="awards-count" class="text-mint">0 / 12</strong></span>
+          <span>Best Score: <strong id="awards-best" class="text-amber">0</strong></span>
+          <span>Equipped Ship: <strong id="awards-ship" class="text-mint">Classic Mint</strong></span>
+          <span>Active Perk: <strong id="awards-perk" class="text-amber">None</strong></span>
+        </div>
+
+        <div class="progress-track" aria-label="Badge unlock progress">
+          <div class="progress-fill" id="awards-progress" style="width: 0%;"></div>
+        </div>
+      </section>
+
+      <!-- 12 Badge Cards Grid -->
+      <section class="awards-grid" id="awards-grid" aria-label="12 Achievement Badges"></section>
+
+      <!-- Footer Actions + Reset Progress -->
+      <div class="awards-footer-actions">
+        <a href="home.html" class="btn">← Back to Mission Control</a>
+        <button type="button" class="btn btn-danger" id="btn-reset-progress">🗑 Reset all progress</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- Badge Details & Equip Modal -->
+  <div class="modal-backdrop" id="award-modal" hidden>
+    <div class="card modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button type="button" class="modal-close" id="modal-close-btn" aria-label="Close modal">×</button>
+
+      <div id="modal-icon" style="font-size: 3rem; margin-bottom: 0.25rem;">🚀</div>
+      <span class="section-label" id="modal-status-label">Badge Earned!</span>
+      <h2 id="modal-title" style="font-size: 1.5rem; margin-bottom: 0.35rem;">First Flight</h2>
+      <p id="modal-condition" style="font-size: 0.92rem; color: var(--text-muted);"></p>
+
+      <!-- Reward Preview -->
+      <div class="reward-preview">
+        <span class="skin-swatch" id="modal-swatch"></span>
+        <div style="text-align: left;">
+          <div id="modal-reward-name" style="font-weight: 700; font-size: 0.96rem;">Classic Mint</div>
+          <div id="modal-reward-desc" style="font-size: 0.8rem; color: var(--text-muted);"></div>
+        </div>
+      </div>
+
+      <!-- Dynamic Action Buttons -->
+      <div class="overlay-actions" id="modal-actions"></div>
+    </div>
+  </div>
+
+  <!-- Shared Logic -->
+  <script src="js/common.js"></script>
+
+  <!-- Awards Gallery & Modal Logic -->
+  <script>
+    (function () {
+      const {
+        BADGES,
+        loadData,
+        saveData,
+        resetAllProgress,
+        getRank,
+        getRewardInfo,
+        playSound,
+        showToast
+      } = window.GalaxyCommon;
+
+      const countEl = document.getElementById("awards-count");
+      const rankEl = document.getElementById("awards-rank");
+      const bestEl = document.getElementById("awards-best");
+      const shipEl = document.getElementById("awards-ship");
+      const perkEl = document.getElementById("awards-perk");
+      const progressEl = document.getElementById("awards-progress");
+      const gridEl = document.getElementById("awards-grid");
+
+      const modalBackdrop = document.getElementById("award-modal");
+      const modalCloseBtn = document.getElementById("modal-close-btn");
+      const modalIcon = document.getElementById("modal-icon");
+      const modalStatus = document.getElementById("modal-status-label");
+      const modalTitle = document.getElementById("modal-title");
+      const modalCondition = document.getElementById("modal-condition");
+      const modalSwatch = document.getElementById("modal-swatch");
+      const modalRewardName = document.getElementById("modal-reward-name");
+      const modalRewardDesc = document.getElementById("modal-reward-desc");
+      const modalActions = document.getElementById("modal-actions");
+
+      const canHoverTilt = window.matchMedia("(hover: hover)").matches &&
+        !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      function renderAwards() {
+        const data = loadData();
+        const unlockedSet = new Set(data.unlockedBadges);
+        const unlockedCount = BADGES.filter((b) => unlockedSet.has(b.id)).length;
+
+        countEl.textContent = unlockedCount + " / 12";
+        rankEl.textContent = "⭐ Rank: " + getRank(data.bestScore);
+        bestEl.textContent = data.bestScore;
+        shipEl.textContent = getRewardInfo(data.equippedSkin).name;
+        perkEl.textContent = data.equippedPerk ? getRewardInfo(data.equippedPerk).name : "None";
+        progressEl.style.width = ((unlockedCount / BADGES.length) * 100) + "%";
+
+        gridEl.innerHTML = "";
+
+        BADGES.forEach((badge) => {
+          const isUnlocked = unlockedSet.has(badge.id);
+          const reward = getRewardInfo(badge.rewardId);
+          const isEquipped =
+            (reward.kind === "skin" && data.equippedSkin === reward.id) ||
+            (reward.kind === "perk" && data.equippedPerk === reward.id);
+
+          const card = document.createElement("button");
+          card.type = "button";
+          card.className = "card badge-card " + (isUnlocked ? "unlocked" : "locked");
+
+          const chipText = !isUnlocked
+            ? "🔒 Locked"
+            : isEquipped
+              ? "Equipped"
+              : "Tap to claim";
+          const chipClass = !isUnlocked
+            ? "badge-chip"
+            : isEquipped
+              ? "badge-chip equipped"
+              : "badge-chip claim";
+
+          card.innerHTML = `
+            <div class="badge-top">
+              <span class="badge-icon">${badge.icon}</span>
+              <span class="${chipClass}">${chipText}</span>
+            </div>
+            <div>
+              <div class="badge-name">${badge.name}</div>
+              <div class="badge-reward-line">Reward: <strong>${reward.name}</strong></div>
+            </div>
+          `;
+
+          // 3D Mouse Tilt on unlocked cards (desktop hover devices only)
+          if (isUnlocked && canHoverTilt) {
+            card.addEventListener("pointermove", (e) => {
+              const rect = card.getBoundingClientRect();
+              const x = (e.clientX - rect.left) / rect.width - 0.5;
+              const y = (e.clientY - rect.top) / rect.height - 0.5;
+              card.style.transform = `perspective(600px) rotateY(${x * 12}deg) rotateX(${-y * 12}deg) translateY(-4px)`;
+            });
+            card.addEventListener("pointerleave", () => {
+              card.style.transform = "";
+            });
+          }
+
+          card.addEventListener("click", () => {
+            playSound("click");
+            openBadgeModal(badge, isUnlocked, reward);
+          });
+
+          gridEl.appendChild(card);
+        });
+      }
+
+      function equipReward(reward) {
+        const data = loadData();
+        if (reward.kind === "skin") {
+          if (!data.unlockedSkins.includes(reward.id)) data.unlockedSkins.push(reward.id);
+          data.equippedSkin = reward.id;
+        } else {
+          if (!data.unlockedPerks.includes(reward.id)) data.unlockedPerks.push(reward.id);
+          data.equippedPerk = reward.id;
+        }
+        saveData(data);
+      }
+
+      function openBadgeModal(badge, isUnlocked, reward) {
+        modalIcon.textContent = badge.icon;
+        modalTitle.textContent = badge.name;
+        modalRewardName.textContent = (reward.kind === "skin" ? "Ship Skin: " : "Perk: ") + reward.name;
+        modalRewardDesc.textContent = reward.desc;
+
+        modalSwatch.className = "skin-swatch";
+        if (reward.kind === "skin") {
+          modalSwatch.hidden = false;
+          if (reward.rainbow) {
+            modalSwatch.classList.add("rainbow");
+            modalSwatch.style.backgroundColor = "";
+          } else {
+            modalSwatch.style.backgroundColor = reward.color;
+          }
+        } else {
+          modalSwatch.hidden = true;
+        }
+
+        modalActions.innerHTML = "";
+
+        if (isUnlocked) {
+          modalStatus.textContent = "Badge Earned!";
+          modalStatus.style.color = "var(--accent-mint)";
+          modalCondition.textContent = badge.conditionText;
+
+          const equipFlyBtn = document.createElement("button");
+          equipFlyBtn.type = "button";
+          equipFlyBtn.className = "btn btn-primary";
+          equipFlyBtn.textContent = "🚀 Equip and fly";
+          equipFlyBtn.addEventListener("click", () => {
+            equipReward(reward);
+            playSound("launch");
+            window.location.href = "play.html";
+          });
+
+          const equipOnlyBtn = document.createElement("button");
+          equipOnlyBtn.type = "button";
+          equipOnlyBtn.className = "btn btn-amber";
+          equipOnlyBtn.textContent = "✅ Equip only";
+          equipOnlyBtn.addEventListener("click", () => {
+            equipReward(reward);
+            playSound("click");
+            closeModal();
+            renderAwards();
+            showToast("Equipped " + reward.name + "!");
+          });
+
+          modalActions.appendChild(equipFlyBtn);
+          modalActions.appendChild(equipOnlyBtn);
+        } else {
+          modalStatus.textContent = "🔒 Locked Badge";
+          modalStatus.style.color = "var(--accent-amber)";
+          modalCondition.textContent = "How to unlock: " + badge.conditionText;
+
+          const goEarnBtn = document.createElement("a");
+          goEarnBtn.href = "play.html";
+          goEarnBtn.className = "btn btn-primary";
+          goEarnBtn.textContent = "🚀 Go and earn it";
+          modalActions.appendChild(goEarnBtn);
+        }
+
+        modalBackdrop.hidden = false;
+      }
+
+      function closeModal() {
+        modalBackdrop.hidden = true;
+      }
+
+      modalCloseBtn.addEventListener("click", () => {
+        playSound("click");
+        closeModal();
+      });
+
+      modalBackdrop.addEventListener("click", (e) => {
+        if (e.target === modalBackdrop) closeModal();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !modalBackdrop.hidden) {
+          closeModal();
+        }
+      });
+
+      document.getElementById("btn-reset-progress").addEventListener("click", () => {
+        const confirmed = window.confirm("Reset all coins, best score, leaderboard, and unlocked badges?");
+        if (!confirmed) return;
+        resetAllProgress();
+        playSound("click");
+        renderAwards();
+        showToast("All progress reset to fresh Cadet profile.");
+      });
+
+      renderAwards();
+    })();
+  </script>
+</body>
+</html>

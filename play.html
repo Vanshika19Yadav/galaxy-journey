@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Play Mission — Galaxy Journey</title>
+
+  <!-- Google Font: Chakra Petch -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Shared Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="play">
+  <div class="play-shell">
+    <!-- Top Compact Game HUD -->
+    <header class="game-hud" aria-label="Flight HUD">
+      <div class="hud-stats">
+        <div class="hud-item">
+          <span class="hud-label">Score</span>
+          <span id="hud-score" class="text-mint">0</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">Zone</span>
+          <span id="hud-level">L1 · Earth Orbit</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">Lives</span>
+          <span id="hud-lives">❤️❤️❤️</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">Best</span>
+          <span id="hud-best" class="text-amber">0</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">Coins</span>
+          <span id="hud-coins" class="text-amber">0</span>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button type="button" class="hud-btn" id="btn-pause" title="Pause (P / Esc)">⏸</button>
+        <button type="button" class="hud-btn" data-mute-toggle data-compact title="Toggle Sound (M)">🔊</button>
+        <a href="home.html" class="hud-btn" title="Back to Mission Control">🏠</a>
+      </div>
+    </header>
+
+    <!-- Main Responsive Canvas Stage -->
+    <main class="game-stage" id="game-stage">
+      <canvas id="game-canvas" width="600" height="700"></canvas>
+
+      <!-- Level-Up Screen Glow Flash -->
+      <div class="stage-flash" id="stage-flash" aria-hidden="true"></div>
+
+      <!-- Floating Power-Up Timers & Combo Counter -->
+      <div class="stage-hud-float">
+        <div class="powerup-timers" id="powerup-timers"></div>
+        <div class="combo-box" id="combo-box">
+          <div id="combo-text">COMBO x2</div>
+          <div class="pu-bar-track">
+            <div class="pu-bar-fill" id="combo-bar" style="width: 100%; background: var(--accent-amber);"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Celebration & New Record Banners -->
+      <div class="banner-stack">
+        <div class="celebration-banner" id="level-banner">
+          <div id="level-banner-title" style="font-weight: 700; font-size: 1.05rem; color: var(--accent-mint);"></div>
+          <div id="level-banner-praise" style="font-size: 0.85rem; color: var(--text-muted);"></div>
+        </div>
+        <div class="celebration-banner record" id="record-banner">
+          <div style="font-weight: 700; font-size: 1rem; color: var(--accent-amber);">🏆 NEW RECORD!</div>
+        </div>
+      </div>
+
+      <!-- First-Time Tutorial Hint (Shown only once via localStorage flag) -->
+      <div class="tutorial-hint" id="tutorial-hint" hidden>
+        Arrow keys / WASD se udo (mobile par drag karo), stars pakdo, aur asteroids se bacho!
+      </div>
+
+      <!-- OVERLAY 1: READY / LAUNCH -->
+      <section class="game-overlay" id="overlay-ready">
+        <div class="card overlay-card">
+          <span class="section-label">Pre-Flight Check</span>
+          <h1 style="font-size: 1.75rem; margin-bottom: 0.4rem;">Ready for Launch</h1>
+          <p style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 0.9rem;">
+            Pilot: <strong id="ready-pilot" class="text-mint">Space Cadet</strong> · Best: <strong id="ready-best" class="text-amber">0</strong>
+          </p>
+          <p style="font-size: 0.84rem; color: var(--text-muted);">
+            Controls: Arrow Keys / WASD or Finger Drag · <strong>P/Esc</strong> Pause · <strong>M</strong> Mute
+          </p>
+          <div class="overlay-actions">
+            <button type="button" class="btn btn-primary" id="btn-launch">🚀 Launch</button>
+            <a href="home.html" class="btn">🏠 Home</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- OVERLAY 2: PAUSED -->
+      <section class="game-overlay" id="overlay-paused" hidden>
+        <div class="card overlay-card">
+          <span class="section-label">Hold Position</span>
+          <h2 style="font-size: 1.75rem; margin-bottom: 0.4rem;">Mission Paused</h2>
+          <p style="font-size: 0.92rem; color: var(--text-muted);">Press P, Esc, or Resume to continue flying.</p>
+          <div class="overlay-actions">
+            <button type="button" class="btn btn-primary" id="btn-resume">▶ Resume</button>
+            <button type="button" class="btn" id="btn-restart-pause">↻ Restart</button>
+            <a href="home.html" class="btn">🏠 Home</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- OVERLAY 3: LIFELINE REVIVE -->
+      <section class="game-overlay" id="overlay-lifeline" hidden>
+        <div class="card overlay-card">
+          <span class="section-label" style="color: var(--accent-amber);">Emergency Thrusters</span>
+          <h2 style="font-size: 1.85rem;">Lifeline!</h2>
+          <div class="lifeline-countdown" id="lifeline-timer">5</div>
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.35rem;">
+            Revive with 2 Lives, 3s Invincibility &amp; a Free Shield!
+          </p>
+          <p style="font-size: 0.86rem; color: var(--text-muted);">
+            Your Coins: <strong id="lifeline-coins" class="text-amber">0</strong>
+          </p>
+          <div class="overlay-actions">
+            <button type="button" class="btn btn-amber" id="btn-revive">⚡ Revive for 5 coins</button>
+            <button type="button" class="btn" id="btn-no-thanks">No thanks</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- OVERLAY 4: GAME OVER -->
+      <section class="game-overlay" id="overlay-over" hidden>
+        <div class="card overlay-card">
+          <span class="section-label" style="color: var(--accent-coral);">Hull Integrity Lost</span>
+          <h2 style="font-size: 1.75rem; margin-bottom: 0.35rem;">Mission Complete</h2>
+          <div class="high-score-pill" id="over-highscore-pill" hidden>🏆 New High Score!</div>
+
+          <div class="overlay-stats">
+            <div class="stat-box">
+              <span class="stat-value text-mint" id="over-score">0</span>
+              <span class="stat-label">Final Score</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-value text-amber" id="over-best">0</span>
+              <span class="stat-label">Best Score</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-value text-amber" id="over-coins">+0</span>
+              <span class="stat-label">Coins Earned</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-value text-coral" id="over-zone">L1</span>
+              <span class="stat-label">Max Zone</span>
+            </div>
+          </div>
+
+          <div class="rank-callout" id="over-leaderboard-msg">You are #1 on the leaderboard!</div>
+          <a href="awards.html" class="rank-callout reward-callout" id="over-rewards-link" hidden>
+            🎁 New rewards unlocked! Open Awards
+          </a>
+
+          <div class="overlay-actions">
+            <button type="button" class="btn btn-primary" id="btn-play-again">🚀 Play Again</button>
+            <a href="home.html" class="btn">🏠 Home</a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Shared Logic -->
+  <script src="js/common.js"></script>
+  <!-- Core Game Engine -->
+  <script src="js/game.js"></script>
+</body>
+</html>

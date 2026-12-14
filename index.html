@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Galaxy Journey — Space Exploration Game</title>
+
+  <!-- Google Font: Chakra Petch (Space / Mission Control Typography) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Shared Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+  <!-- Shared Twinkling Stars & 2 Fast Rockets Background -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- Top-Right Sound Control -->
+  <div class="corner-controls">
+    <button type="button" class="btn btn-icon" data-mute-toggle>🔊 Sound: ON</button>
+  </div>
+
+  <!-- Cinematic Intro / Splash Content -->
+  <main class="page-layer splash-wrapper" id="splash-screen">
+    <div class="telemetry-pill">
+      <span class="brand-dot"></span>
+      <span>Mission Control // Ready for Launch</span>
+    </div>
+
+    <!-- Animated Rocket & Orbit Ring -->
+    <div class="splash-rocket-stage" aria-hidden="true">
+      <div class="splash-orbit-ring"></div>
+      <svg class="splash-rocket-svg" viewBox="0 0 64 64" fill="none">
+        <!-- Rocket Body -->
+        <path d="M32 6C40 16 42 30 40 42H24C22 30 24 16 32 6Z" fill="#f1f5f9" stroke="#5eead4" stroke-width="2.5" />
+        <!-- Cockpit Window -->
+        <circle cx="32" cy="24" r="5" fill="#080b1f" stroke="#5eead4" stroke-width="2.2" />
+        <!-- Side Fins -->
+        <path d="M24 34L14 45L24 42Z" fill="#ffb347" />
+        <path d="M40 34L50 45L40 42Z" fill="#ffb347" />
+        <!-- Thruster Flame -->
+        <path d="M27 42L32 58L37 42Z" fill="#ff5d73" />
+      </svg>
+    </div>
+
+    <h1 class="splash-title">Galaxy Journey</h1>
+    <p class="splash-subtitle">
+      Dodge rotating asteroids, collect glowing stars, unlock legendary ships, and explore 9 cosmic zones to the Black
+      Hole.
+    </p>
+
+    <button type="button" class="btn btn-primary splash-cta" id="start-journey-btn">
+      🚀 Start Journey
+    </button>
+    <p class="splash-hint">Press Enter or Click to Enter Mission Control</p>
+  </main>
+
+  <!-- Shared Logic -->
+  <script src="js/common.js"></script>
+
+  <!-- Splash Launch Transition Script -->
+  <script>
+    (function () {
+      const splash = document.getElementById("splash-screen");
+      const startBtn = document.getElementById("start-journey-btn");
+      let isLaunching = false;
+
+      function launchToHome() {
+        if (isLaunching) return;
+        isLaunching = true;
+
+        // Play launch sound via Web Audio API
+        if (window.GalaxyCommon) {
+          window.GalaxyCommon.playSound("launch");
+        }
+
+        // Trigger upward rocket blast animation
+        splash.classList.add("launching");
+
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        setTimeout(() => {
+          window.location.href = "home.html";
+        }, reduced ? 80 : 650);
+      }
+
+      startBtn.addEventListener("click", launchToHome);
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          launchToHome();
+        }
+      });
+    })();
+  </script>
+</body>
+
+</html>

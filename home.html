@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Mission Control — Galaxy Journey</title>
+
+  <!-- Google Font: Chakra Petch -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Shared Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Shared Twinkling Stars & Fast Light-Streak Background -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <div class="page-layer">
+    <!-- Top Mission Control Bar -->
+    <header class="top-bar">
+      <a href="index.html" class="brand-logo" title="Back to Intro">
+        <span class="brand-dot"></span>
+        <span>Galaxy Journey</span>
+      </a>
+
+      <div class="top-controls">
+        <button type="button" class="btn btn-icon" data-mute-toggle>🔊 Sound: ON</button>
+      </div>
+    </header>
+
+    <!-- Main Menu Grid -->
+    <main class="container">
+      <div class="home-grid">
+        <!-- LEFT COLUMN: Pilot Stats + Navigation Cards -->
+        <section>
+          <!-- Pilot Profile Card -->
+          <div class="card">
+            <div class="pilot-header">
+              <div>
+                <span class="section-label">Pilot Telemetry</span>
+                <h1 class="pilot-title">Welcome, <span id="pilot-display-name" class="text-mint">Space Cadet</span></h1>
+              </div>
+              <div class="rank-badge" id="pilot-rank-badge">⭐ Rank: Cadet</div>
+            </div>
+
+            <!-- Pilot Name Input -->
+            <form class="pilot-form" id="pilot-name-form">
+              <input
+                type="text"
+                id="pilot-name-input"
+                class="input-field"
+                maxlength="18"
+                placeholder="Enter Pilot Callsign..."
+                aria-label="Pilot Name"
+              />
+              <button type="submit" class="btn btn-amber">Save Pilot</button>
+            </form>
+
+            <!-- 2x2 Stats Grid (Mobile) / 4-col (Tablet+) -->
+            <div class="stats-row">
+              <div class="stat-box">
+                <span class="stat-value text-mint" id="stat-best-score">0</span>
+                <span class="stat-label">Best Score</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-value text-amber" id="stat-coins">0</span>
+                <span class="stat-label">Coins</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-value text-coral" id="stat-badges">0 / 12</span>
+                <span class="stat-label">Badges</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-value stat-value-sm text-mint" id="stat-ship">Classic Mint</span>
+                <span class="stat-label">Ship</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Navigation Deck -->
+          <nav class="nav-deck" aria-label="Mission Navigation">
+            <a href="play.html" class="card card-interactive nav-card nav-card-play">
+              <span class="nav-card-icon" aria-hidden="true">🚀</span>
+              <span class="nav-card-title">Launch Mission</span>
+              <span class="pill-tag live">Play</span>
+              <p class="nav-card-desc">
+                Enter deep space, dodge rotating asteroids, grab power-ups, and explore 9 planetary zones.
+              </p>
+            </a>
+
+            <a href="awards.html" class="card card-interactive nav-card">
+              <span class="nav-card-icon" aria-hidden="true">🏆</span>
+              <span class="nav-card-title">Awards</span>
+              <span class="pill-tag live">12 Badges</span>
+              <p class="nav-card-desc">View unlocked badges, rewards, and equip special skins or perks.</p>
+            </a>
+
+            <a href="guide.html" class="card card-interactive nav-card">
+              <span class="nav-card-icon" aria-hidden="true">📘</span>
+              <span class="nav-card-title">Guide</span>
+              <span class="pill-tag live">Manual</span>
+              <p class="nav-card-desc">Controls, power-ups, lifeline rules, combos, and 9 planet zones.</p>
+            </a>
+
+            <div class="card nav-card nav-card-soon" aria-disabled="true">
+              <span class="nav-card-icon" aria-hidden="true">🛸</span>
+              <span class="nav-card-title">Shop</span>
+              <span class="pill-tag">Coming soon</span>
+              <p class="nav-card-desc">Spend collected coins on extra custom spaceship hulls.</p>
+            </div>
+
+            <div class="card nav-card nav-card-soon" aria-disabled="true">
+              <span class="nav-card-icon" aria-hidden="true">⚙️</span>
+              <span class="nav-card-title">Settings</span>
+              <span class="pill-tag">Coming soon</span>
+              <p class="nav-card-desc">Advanced audio and mission configuration controls.</p>
+            </div>
+          </nav>
+        </section>
+
+        <!-- RIGHT COLUMN: Top 5 Leaderboard -->
+        <aside class="card">
+          <span class="section-label">Hall of Pilots</span>
+          <h2 style="font-size: 1.3rem; margin-bottom: 0.25rem;">Top 5 Leaderboard</h2>
+          <p style="font-size: 0.86rem; color: var(--text-muted);">
+            Highest recorded scores from this terminal.
+          </p>
+
+          <ul class="leaderboard-list" id="leaderboard-list">
+            <li class="lb-empty">No missions logged yet. Launch your first flight!</li>
+          </ul>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <!-- Shared Logic -->
+  <script src="js/common.js"></script>
+
+  <!-- Home Menu Logic -->
+  <script>
+    (function () {
+      const { loadData, saveData, getRank, getRewardInfo, playSound, showToast } = window.GalaxyCommon;
+
+      const nameDisplay = document.getElementById("pilot-display-name");
+      const rankBadge = document.getElementById("pilot-rank-badge");
+      const nameForm = document.getElementById("pilot-name-form");
+      const nameInput = document.getElementById("pilot-name-input");
+      const bestScoreEl = document.getElementById("stat-best-score");
+      const coinsEl = document.getElementById("stat-coins");
+      const badgesEl = document.getElementById("stat-badges");
+      const shipEl = document.getElementById("stat-ship");
+      const leaderboardEl = document.getElementById("leaderboard-list");
+
+      function renderHome() {
+        const data = loadData();
+        const skin = getRewardInfo(data.equippedSkin);
+
+        nameDisplay.textContent = data.pilotName;
+        nameInput.value = data.pilotName;
+        rankBadge.textContent = "⭐ Rank: " + getRank(data.bestScore);
+
+        bestScoreEl.textContent = data.bestScore;
+        coinsEl.textContent = data.coins;
+        badgesEl.textContent = data.unlockedBadges.length + " / 12";
+        shipEl.textContent = skin.name;
+
+        renderLeaderboard(data.leaderboard);
+      }
+
+      function renderLeaderboard(entries) {
+        leaderboardEl.innerHTML = "";
+        if (!entries || entries.length === 0) {
+          const emptyLi = document.createElement("li");
+          emptyLi.className = "lb-empty";
+          emptyLi.textContent = "No missions logged yet. Launch your first flight!";
+          leaderboardEl.appendChild(emptyLi);
+          return;
+        }
+
+        const topFive = entries.slice(0, 5);
+        topFive.forEach((entry, index) => {
+          const li = document.createElement("li");
+          li.className = "lb-item";
+
+          const rankSpan = document.createElement("span");
+          rankSpan.className = "lb-rank";
+          rankSpan.textContent = "#" + (index + 1);
+
+          const nameSpan = document.createElement("span");
+          nameSpan.className = "lb-name";
+          nameSpan.textContent = (entry.name || "").trim() || "Pilot";
+
+          const metaSpan = document.createElement("span");
+          metaSpan.className = "lb-meta";
+          metaSpan.textContent = (entry.level ? "L" + entry.level + " · " : "") + (entry.date || "");
+
+          const scoreSpan = document.createElement("span");
+          scoreSpan.className = "lb-score";
+          scoreSpan.textContent = entry.score + " pts";
+
+          li.appendChild(rankSpan);
+          li.appendChild(nameSpan);
+          if (metaSpan.textContent) li.appendChild(metaSpan);
+          li.appendChild(scoreSpan);
+          leaderboardEl.appendChild(li);
+        });
+      }
+
+      nameForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const cleaned = nameInput.value.trim();
+        if (!cleaned) {
+          showToast("Please enter a valid pilot name!");
+          return;
+        }
+
+        const data = loadData();
+        data.pilotName = cleaned;
+        saveData(data);
+
+        playSound("click");
+        renderHome();
+        showToast("Pilot callsign updated to " + cleaned + "!");
+      });
+
+      renderHome();
+    })();
+  </script>
+</body>
+</html>

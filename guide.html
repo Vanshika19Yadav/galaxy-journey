@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Flight Guide — Galaxy Journey</title>
+
+  <!-- Google Font: Chakra Petch -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Shared Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Shared Twinkling Stars & Fast Light-Streak Background -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <div class="page-layer">
+    <!-- Top Mission Control Nav -->
+    <header class="top-bar">
+      <a href="home.html" class="brand-logo" title="Back to Mission Control">
+        <span class="brand-dot"></span>
+        <span>Galaxy Journey</span>
+      </a>
+
+      <div class="top-controls">
+        <a href="home.html" class="btn btn-icon">🏠 Home</a>
+        <a href="awards.html" class="btn btn-icon">🏆 Awards</a>
+        <a href="play.html" class="btn btn-primary" style="padding: 0.45rem 0.95rem;">🚀 Play</a>
+        <button type="button" class="btn btn-icon" data-mute-toggle>🔊 Sound: ON</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card" style="margin-bottom: 1rem;">
+        <span class="section-label">Mission Briefing</span>
+        <h1 class="pilot-title">Flight Guide &amp; Rules</h1>
+        <p style="font-size: 0.92rem; color: var(--text-muted); margin-top: 0.25rem;">
+          Learn ship controls, power-ups, combo streaks, lifeline revives, and the 9 cosmic zones before launch.
+        </p>
+      </section>
+
+      <div class="guide-grid">
+        <!-- 1. Controls -->
+        <section class="card">
+          <span class="section-label">Cockpit Controls</span>
+          <h2 style="font-size: 1.25rem;">How to Steer</h2>
+          <ul class="guide-list">
+            <li><strong class="text-mint">Desktop Move:</strong> Arrow Keys or <strong>W / A / S / D</strong> to fly in all directions.</li>
+            <li><strong class="text-mint">Mobile Touch:</strong> Drag anywhere on the screen — your ship floats slightly above your finger so it stays visible.</li>
+            <li><strong class="text-amber">P / Esc:</strong> Pause or resume the flight anytime.</li>
+            <li><strong class="text-amber">M Key:</strong> Mute or unmute sound effects (saved across all pages).</li>
+          </ul>
+        </section>
+
+        <!-- 2. Power-Ups -->
+        <section class="card">
+          <span class="section-label">Orbital Boosts</span>
+          <h2 style="font-size: 1.25rem;">4 Power-Ups</h2>
+          <ul class="guide-list">
+            <li><strong class="text-mint">🛡️ Shield (S):</strong> Blocks your next asteroid collision automatically.</li>
+            <li><strong class="text-amber">🧲 Magnet (M):</strong> Pulls nearby glowing stars directly toward your ship for 7 seconds.</li>
+            <li><strong style="color: var(--accent-violet);">⏳ Time Warp (T):</strong> Slows down all falling asteroids for 6 seconds.</li>
+            <li><strong class="text-coral">2× Double Score (2x):</strong> Doubles every point earned from survival and stars for 8 seconds.</li>
+          </ul>
+        </section>
+
+        <!-- 3. Combo & Lifeline -->
+        <section class="card">
+          <span class="section-label">Scoring &amp; Survival</span>
+          <h2 style="font-size: 1.25rem;">Combo &amp; Lifeline Rules</h2>
+          <ul class="guide-list">
+            <li><strong class="text-amber">⭐ Star Combo (x2 – x5):</strong> Catch stars within <strong>3 seconds</strong> of each other to boost your multiplier up to <strong>x5</strong> (5 × combo points + coins). Crashing resets combo to x1.</li>
+            <li><strong class="text-coral">❤️ 3 Lives &amp; Blink:</strong> Each hit costs 1 life and gives brief blinking invincibility.</li>
+            <li><strong class="text-mint">⚡ Lifeline Revive:</strong> Lose your last life and a <strong>5-second countdown</strong> opens! Spend coins to revive with 2 lives, 3s invincibility, and a free Shield. Revive cost doubles each time in a run (<strong>5 → 10 → 20</strong>).</li>
+          </ul>
+        </section>
+
+        <!-- 4. Badges & Rewards Intro -->
+        <section class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <span class="section-label">Progression</span>
+            <h2 style="font-size: 1.25rem;">12 Badges &amp; Rewards</h2>
+            <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 0.5rem;">
+              Unlock 12 achievement badges by hitting score milestones, reaching deeper planets, collecting stars, blocking hits with Shields, or reviving via Lifeline. Every badge unlocks either a custom <strong>Ship Skin</strong> (including the rainbow <em>Galaxy Crown</em>) or a permanent <strong>Mission Perk</strong>!
+            </p>
+          </div>
+          <div class="overlay-actions" style="justify-content: flex-start; margin-top: 1rem;">
+            <a href="awards.html" class="btn btn-amber">🏆 Open Awards</a>
+            <a href="play.html" class="btn btn-primary">🚀 Start flying</a>
+          </div>
+        </section>
+      </div>
+
+      <!-- 5. 9 Planet Zones -->
+      <section class="card" style="margin-top: 1rem;">
+        <span class="section-label">Cosmic Sector Map</span>
+        <h2 style="font-size: 1.25rem;">9 Planet Zones (New Zone Every 40 Points)</h2>
+        <div class="zone-chips">
+          <div class="zone-chip"><span><strong>Level 1</strong> · Earth Orbit</span><span class="text-mint">0+ pts</span></div>
+          <div class="zone-chip"><span><strong>Level 2</strong> · The Moon</span><span class="text-mint">40+ pts</span></div>
+          <div class="zone-chip"><span><strong>Level 3</strong> · Venus</span><span class="text-mint">80+ pts</span></div>
+          <div class="zone-chip"><span><strong>Level 4</strong> · Mars</span><span class="text-amber">120+ pts</span></div>
+          <div class="zone-chip"><span><strong>Level 5</strong> · Asteroid Belt</span><span class="text-amber">160+ pts</span></div>
+          <div class="zone-chip"><span><strong>Level 6</strong> · Jupiter</span><span class="text-amber">200+ pts</span></div>
+          <div class="zone-chip"><span><strong>Level 7</strong> · Saturn</span><span class="text-coral">240+ pts</span></div>
+          <div class="zone-chip"><span><strong>Level 8</strong> · Neptune</span><span class="text-coral">280+ pts</span></div>
+          <div class="zone-chip"><span><strong>Level 9</strong> · The Black Hole</span><span class="text-coral">320+ pts</span></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Shared Logic -->
+  <script src="js/common.js"></script>
+</body>
+</html>
