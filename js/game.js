@@ -66,7 +66,10 @@
   const tutorialHintEl = document.getElementById("tutorial-hint");
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const isTouchDevice = window.matchMedia("(pointer: coarse)").matches;
+  const isTouchDevice = window.matchMedia("(hover: none) and (pointer: coarse)").matches ||
+    window.matchMedia("(pointer: coarse)").matches;
+  const dpadButtons = document.querySelectorAll(".dpad-btn");
+  const activeDpadPointers = new Map();
 
   // --- 2. 9 PLANET ZONES (Every 40 Points) & PRAISE LINES ---
   const ZONES = [
@@ -192,9 +195,20 @@
   }
 
   // --- 6. STATE MANAGEMENT & OVERLAYS ---
+  function clearInputs() {
+    Object.keys(keys).forEach((k) => { keys[k] = false; });
+    activeDpadPointers.clear();
+    dpadButtons.forEach((btn) => btn.classList.remove("active"));
+    pointer.active = false;
+  }
+
   function setState(nextState) {
     state = nextState;
     document.body.classList.toggle("is-playing", state === "playing");
+
+    if (state !== "playing") {
+      clearInputs();
+    }
 
     overlayReady.hidden = state !== "ready";
     overlayPaused.hidden = state !== "paused";
@@ -256,16 +270,15 @@
     confetti.length = 0;
     particles.length = 0;
 
-    Object.keys(keys).forEach((k) => { keys[k] = false; });
+    clearInputs();
 
     ship.x = W / 2;
     ship.y = H - 95;
     ship.invulnTimer = 0;
-    pointer.active = false;
 
     if (!data.tutorialSeen) {
       tutorialHintEl.textContent = isTouchDevice
-        ? "Finger drag karke udo, stars pakdo, asteroids se bacho!"
+        ? "Neeche arrows se udo, stars pakdo, asteroids se bacho"
         : "Arrow keys / WASD se udo, stars pakdo, asteroids se bacho!";
       tutorialHintEl.hidden = false;
       tutorialHideTimer = 6.5;
@@ -1099,8 +1112,10 @@
     keys[e.code] = false;
   });
 
+  // Mouse drag on desktop/laptop (touch finger-drag on canvas disabled on touch devices)
   canvas.addEventListener("pointerdown", (e) => {
     if (state !== "playing") return;
+    if (e.pointerType === "touch" || isTouchDevice) return;
     pointer.active = true;
     const pos = mapClientToCanvas(e.clientX, e.clientY);
     pointer.x = pos.x;
@@ -1109,13 +1124,59 @@
 
   canvas.addEventListener("pointermove", (e) => {
     if (!pointer.active || state !== "playing") return;
+    if (e.pointerType === "touch" || isTouchDevice) return;
     const pos = mapClientToCanvas(e.clientX, e.clientY);
     pointer.x = pos.x;
     pointer.y = pos.y;
   });
 
-  window.addEventListener("pointerup", () => { pointer.active = false; });
-  window.addEventListener("pointercancel", () => { pointer.active = false; });
+  // Multi-touch D-Pad controls (sets Arrow keys directly for smooth diagonal flight)
+  function releaseDpadPointer(pointerId) {
+    const entry = activeDpadPointers.get(pointerId);
+    if (!entry) return;
+    activeDpadPointers.delete(pointerId);
+
+    const stillHeldKey = Array.from(activeDpadPointers.values()).some((item) => item.key === entry.key);
+    if (!stillHeldKey) {
+      keys[entry.key] = false;
+    }
+
+    const stillHeldBtn = Array.from(activeDpadPointers.values()).some((item) => item.btn === entry.btn);
+    if (!stillHeldBtn) {
+      entry.btn.classList.remove("active");
+    }
+  }
+
+  dpadButtons.forEach((btn) => {
+    const key = btn.dataset.key;
+
+    btn.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      if (state !== "playing" || !key) return;
+      activeDpadPointers.set(e.pointerId, { key, btn });
+      keys[key] = true;
+      btn.classList.add("active");
+
+      if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
+        try {
+          navigator.vibrate(10);
+        } catch (_) {}
+      }
+    });
+
+    btn.addEventListener("pointerup", (e) => releaseDpadPointer(e.pointerId));
+    btn.addEventListener("pointerleave", (e) => releaseDpadPointer(e.pointerId));
+    btn.addEventListener("pointercancel", (e) => releaseDpadPointer(e.pointerId));
+  });
+
+  window.addEventListener("pointerup", (e) => {
+    pointer.active = false;
+    releaseDpadPointer(e.pointerId);
+  });
+  window.addEventListener("pointercancel", (e) => {
+    pointer.active = false;
+    releaseDpadPointer(e.pointerId);
+  });
 
   document.getElementById("btn-launch").addEventListener("click", startGame);
   document.getElementById("btn-resume").addEventListener("click", togglePause);
@@ -1133,8 +1194,7 @@
   });
 
   window.addEventListener("blur", () => {
-    Object.keys(keys).forEach((k) => { keys[k] = false; });
-    pointer.active = false;
+    clearInputs();
   });
 
   // --- 14. STARTUP ---

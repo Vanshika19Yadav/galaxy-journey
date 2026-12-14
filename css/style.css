@@ -782,16 +782,105 @@ body.play.is-playing #game-canvas {
   cursor: not-allowed;
 }
 
+/* Arena wraps Canvas Stage + Touch D-Pad */
+.play-arena {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
 /* Responsive Canvas Stage */
 .game-stage {
   position: relative;
   flex: 1 1 auto;
   min-height: 0;
+  min-width: 0;
   width: 100%;
   container-type: size;
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+/* On-Screen Touch D-Pad (Hidden on Desktop/Laptop) */
+.dpad {
+  display: none;
+  flex-shrink: 0;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.dpad-btn {
+  min-width: 56px;
+  min-height: 56px;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  border: 1.5px solid var(--border-strong);
+  background: rgba(13, 19, 48, 0.78);
+  color: var(--text-primary);
+  box-shadow: var(--glow-mint);
+  font-size: 1.2rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.08s ease, border-color 0.1s ease, box-shadow 0.1s ease, background 0.1s ease;
+}
+
+.dpad-btn.active,
+.dpad-btn:active {
+  background: rgba(94, 234, 212, 0.24);
+  border-color: var(--accent-amber);
+  box-shadow: var(--glow-amber);
+  transform: scale(0.94);
+}
+
+.dpad-up { grid-column: 2; grid-row: 1; }
+.dpad-left { grid-column: 1; grid-row: 2; }
+.dpad-center {
+  grid-column: 2;
+  grid-row: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-mint);
+  opacity: 0.45;
+  font-size: 1rem;
+  pointer-events: none;
+}
+.dpad-right { grid-column: 3; grid-row: 2; }
+.dpad-down { grid-column: 2; grid-row: 3; }
+
+@media (hover: none) and (pointer: coarse) {
+  .dpad {
+    display: grid;
+    grid-template-columns: repeat(3, 56px);
+    grid-template-rows: repeat(3, 56px);
+    gap: 6px;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) and (orientation: landscape) {
+  .play-arena {
+    flex-direction: row-reverse;
+    gap: 0.75rem;
+  }
+
+  .game-stage {
+    height: 100%;
+    width: auto;
+  }
 }
 
 #game-canvas {

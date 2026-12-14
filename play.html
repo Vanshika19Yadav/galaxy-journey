@@ -47,8 +47,10 @@
       </div>
     </header>
 
-    <!-- Main Responsive Canvas Stage -->
-    <main class="game-stage" id="game-stage">
+    <!-- Arena: Canvas Stage + Touch D-Pad -->
+    <div class="play-arena">
+      <!-- Main Responsive Canvas Stage -->
+      <main class="game-stage" id="game-stage">
       <canvas id="game-canvas" width="600" height="700"></canvas>
 
       <!-- Level-Up Screen Glow Flash -->
@@ -169,7 +171,17 @@
           </div>
         </div>
       </section>
-    </main>
+      </main>
+
+      <!-- On-Screen Touch D-Pad (Shown only on touch devices via CSS) -->
+      <div class="dpad" id="dpad" aria-label="Touch Flight Controls">
+        <button type="button" class="dpad-btn dpad-up" data-key="ArrowUp" aria-label="Fly Up">▲</button>
+        <button type="button" class="dpad-btn dpad-left" data-key="ArrowLeft" aria-label="Fly Left">◀</button>
+        <div class="dpad-center" aria-hidden="true">✦</div>
+        <button type="button" class="dpad-btn dpad-right" data-key="ArrowRight" aria-label="Fly Right">▶</button>
+        <button type="button" class="dpad-btn dpad-down" data-key="ArrowDown" aria-label="Fly Down">▼</button>
+      </div>
+    </div>
   </div>
 
   <!-- Shared Logic -->
