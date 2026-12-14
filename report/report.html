@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IWT Project Report — Galaxy Journey</title>
+  <style>
+    /* --- PRINT & PAGE SETUP (A4, 2.5cm Margins, Times New Roman 12pt) --- */
+    @page {
+      size: A4;
+      margin: 2.5cm;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: #e5e7eb;
+      color: #111827;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 12pt;
+      line-height: 1.55;
+    }
+
+    .print-tip {
+      background: #0f172a;
+      color: #f8fafc;
+      text-align: center;
+      padding: 10px 16px;
+      font-family: Arial, sans-serif;
+      font-size: 10.5pt;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .report-sheet {
+      max-width: 210mm;
+      margin: 18px auto 32px;
+      background: #ffffff;
+      padding: 2.5cm;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.14);
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .report-sheet {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+      .section-break {
+        page-break-before: always;
+        break-before: page;
+      }
+      .avoid-break {
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+    }
+
+    /* --- TYPOGRAPHY & HEADINGS --- */
+    h1, h2, h3 {
+      color: #0b1335;
+      margin-top: 0;
+    }
+
+    h1.section-title {
+      font-size: 16pt;
+      border-bottom: 2px solid #0b1335;
+      padding-bottom: 4px;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    h2.sub-title {
+      font-size: 13pt;
+      margin-top: 16px;
+      margin-bottom: 8px;
+    }
+
+    p {
+      margin: 0 0 10px;
+      text-align: justify;
+    }
+
+    ul, ol {
+      margin: 6px 0 12px 22px;
+    }
+
+    li {
+      margin-bottom: 4px;
+    }
+
+    /* --- COVER PAGE --- */
+    .cover-page {
+      min-height: 235mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+      border: 2px solid #0b1335;
+      padding: 28px 24px;
+    }
+
+    .cover-college {
+      font-size: 15pt;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .cover-subject {
+      font-size: 13pt;
+      margin-top: 8px;
+      color: #1f2937;
+    }
+
+    .cover-assignment {
+      display: inline-block;
+      margin: 18px auto 8px;
+      padding: 6px 18px;
+      border: 1px solid #0b1335;
+      font-weight: bold;
+      font-size: 11.5pt;
+      text-transform: uppercase;
+    }
+
+    .cover-project-title {
+      font-size: 21pt;
+      font-weight: bold;
+      margin: 14px 0 10px;
+      color: #0b1335;
+    }
+
+    .cover-subtitle {
+      font-size: 12pt;
+      font-style: italic;
+      color: #374151;
+    }
+
+    .cover-meta {
+      width: 82%;
+      margin: 22px auto 0;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    .cover-meta td {
+      padding: 7px 10px;
+      border-bottom: 1px solid #d1d5db;
+      font-size: 12pt;
+    }
+
+    .cover-meta td:first-child {
+      font-weight: bold;
+      width: 44%;
+    }
+
+    .cover-footer {
+      font-size: 11pt;
+      color: #374151;
+      border-top: 1px solid #9ca3af;
+      padding-top: 10px;
+    }
+
+    /* --- TABLES --- */
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px;
+      font-size: 10.8pt;
+    }
+
+    table.data-table th,
+    table.data-table td {
+      border: 1px solid #4b5563;
+      padding: 6px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    table.data-table th {
+      background: #e5e7eb;
+      font-weight: bold;
+      color: #0b1335;
+    }
+
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .toc-list li {
+      padding: 5px 0;
+      border-bottom: 1px dotted #9ca3af;
+    }
+
+    .toc-list a {
+      color: #0b1335;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    /* --- CODE SNIPPETS --- */
+    .snippet-head {
+      font-weight: bold;
+      margin: 14px 0 4px;
+      color: #0b1335;
+    }
+
+    pre {
+      background: #f3f4f6;
+      border: 1px solid #9ca3af;
+      border-left: 4px solid #0b1335;
+      padding: 8px 10px;
+      margin: 4px 0 8px;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 9pt;
+      line-height: 1.38;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* --- DIGITAL WIREFRAMES & DIAGRAMS --- */
+    .figure-box {
+      border: 1px solid #6b7280;
+      padding: 12px;
+      margin: 12px 0 16px;
+      background: #fafafa;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .figure-caption {
+      text-align: center;
+      font-style: italic;
+      font-size: 10.5pt;
+      margin-top: 8px;
+      color: #1f2937;
+    }
+
+    .wf-frame {
+      border: 2px solid #1e293b;
+      background: #ffffff;
+      padding: 10px;
+      font-family: Arial, sans-serif;
+      font-size: 9pt;
+    }
+
+    .wf-bar {
+      display: flex;
+      justify-content: space-between;
+      border: 1px solid #64748b;
+      background: #e2e8f0;
+      padding: 5px 8px;
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+
+    .wf-box {
+      border: 1px dashed #475569;
+      padding: 8px;
+      text-align: center;
+      margin: 5px 0;
+      background: #f8fafc;
+    }
+
+    .wf-grid-2 {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 8px;
+    }
+
+    .wf-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .wf-dpad {
+      width: 110px;
+      margin: 6px auto 0;
+      display: grid;
+      grid-template-columns: repeat(3, 32px);
+      gap: 4px;
+      justify-content: center;
+    }
+
+    .wf-key {
+      border: 1px solid #1e293b;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #e2e8f0;
+      font-weight: bold;
+    }
+
+    .swatch-cell {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border: 1px solid #111827;
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+
+    /* --- SCREENSHOT PLACEHOLDERS --- */
+    .screenshot-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .shot-slot {
+      border: 2px dashed #4b5563;
+      min-height: 145px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px;
+      background: #f9fafb;
+      color: #374151;
+      font-style: italic;
+    }
+
+    .shot-wrap {
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+  </style>
+</head>
+<body>
+  <div class="print-tip no-print">
+    Ctrl+P dabakar Save as PDF karein (A4 size, margins default/2.5cm, Background graphics ON).
+  </div>
+
+  <div class="report-sheet">
+    <!-- ==================== 0. COVER PAGE ==================== -->
+    <section class="cover-page">
+      <div>
+        <div class="cover-college">[College Name]</div>
+        <div class="cover-subject">Subject: Internet and Web Technology (IWT)</div>
+        <div class="cover-assignment">Assignment 2: Game Designing</div>
+
+        <h1 class="cover-project-title">Galaxy Journey: A Space Exploration Game</h1>
+        <p class="cover-subtitle">
+          A Zero-Dependency Browser Arcade Game Built with HTML5 Canvas, CSS3, and Vanilla JavaScript
+        </p>
+
+        <table class="cover-meta">
+          <tr>
+            <td>Student Name</td>
+            <td>Vanshika Yadav</td>
+          </tr>
+          <tr>
+            <td>Roll No. / Enrollment No.</td>
+            <td>0818CS241361</td>
+          </tr>
+          <tr>
+            <td>Course &amp; Semester</td>
+            <td>B.Tech, 2nd Semester</td>
+          </tr>
+          <tr>
+            <td>Submitted To</td>
+            <td>[Teacher Name]</td>
+          </tr>
+          <tr>
+            <td>Submission Date</td>
+            <td>[Date]</td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="cover-footer">
+        Department of Computer Science &amp; Engineering · Internet and Web Technology Laboratory
+      </div>
+    </section>
+
+    <!-- ==================== TABLE OF CONTENTS & LIST OF FIGURES ==================== -->
+    <section class="section-break">
+      <h1 class="section-title">Table of Contents</h1>
+      <ul class="toc-list">
+        <li><a href="#sec1">1. Game Introduction</a></li>
+        <li><a href="#sec2">2. Game Rules</a></li>
+        <li><a href="#sec3">3. Game Interface Design</a></li>
+        <li><a href="#sec4">4. Technology Used</a></li>
+        <li><a href="#sec5">5. Implementation</a></li>
+        <li><a href="#sec6">6. Game Screenshots</a></li>
+        <li><a href="#sec7">7. Testing</a></li>
+        <li><a href="#sec8">8. Conclusion &amp; Future Scope</a></li>
+        <li><a href="#sec9">9. References</a></li>
+      </ul>
+
+      <h2 class="sub-title" style="margin-top: 22px;">List of Figures</h2>
+      <ul class="toc-list">
+        <li><a href="#fig1">Figure 1: Wireframe of Intro Splash Screen (index.html)</a></li>
+        <li><a href="#fig2">Figure 2: Wireframe of Mission Control Home Screen (home.html)</a></li>
+        <li><a href="#fig3">Figure 3: Wireframe of Gameplay Screen with HUD &amp; Touch D-Pad (play.html)</a></li>
+        <li><a href="#fig4">Figure 4: Wireframe of Awards Gallery &amp; Reward Modal (awards.html)</a></li>
+        <li><a href="#fig5">Figure 5: Wireframe of Flight Guide Screen (guide.html)</a></li>
+        <li><a href="#fig6">Figure 6: Page Navigation Flowchart</a></li>
+        <li><a href="#fig7">Figure 7: Game Loop Flowchart</a></li>
+        <li><a href="#fig8">Figure 8: Application Data Flow Diagram</a></li>
+        <li><a href="#fig9">Figures 9A–9I: Game Screenshot Placeholders</a></li>
+      </ul>
+    </section>
+
+    <!-- ==================== 1. GAME INTRODUCTION ==================== -->
+    <section id="sec1" class="section-break">
+      <h1 class="section-title">1. Game Introduction</h1>
+      <p>
+        <strong>Galaxy Journey</strong> is an interactive browser-based space exploration and obstacle-dodging arcade game
+        created as Assignment 2 for the <em>Internet and Web Technology (IWT)</em> course. The player pilots a customizable
+        spacecraft through deep space, evading rotating asteroids, collecting glowing stars for coins and score multipliers,
+        activating temporary power-ups, and advancing through nine cosmic planetary zones from Earth Orbit to The Black Hole.
+      </p>
+
+      <h2 class="sub-title">1.1 Concept and Objective</h2>
+      <p>
+        The core concept blends classic vertical arcade dodging with progression mechanics commonly found in modern games:
+        planetary level transitions, achievement badges, ship skin customization, passive perks, difficulty presets, and an
+        emergency coin-based Lifeline revive. The primary objective is to survive as long as possible, accumulate a high score,
+        reach Level 9 (The Black Hole) to achieve victory, and unlock all 12 achievement badges.
+      </p>
+
+      <h2 class="sub-title">1.2 Target Audience</h2>
+      <p>
+        The game is designed for casual players, students, and web learners across both desktop laptops and mobile smartphones.
+        Its zero-installation browser execution makes it instantly accessible on any modern device without plugins or downloads.
+      </p>
+
+      <h2 class="sub-title">1.3 Motivation and Uniqueness</h2>
+      <ul>
+        <li><strong>Zero External Media Assets:</strong> Every star, planet, spacecraft, asteroid, confetti particle, and sound effect is synthesized programmatically using HTML5 Canvas and the Web Audio API.</li>
+        <li><strong>Dual Input Support:</strong> Desktop users fly with Arrow Keys, WASD, or mouse drag, while mobile touch users receive an ergonomic on-screen plus-shaped D-Pad with multi-touch diagonal movement.</li>
+        <li><strong>Mission Control Atmosphere:</strong> A multi-page architecture featuring a cinematic launch intro, animated fast light-streak background rockets, custom vector rocket cursors on menu pages, and persistent local telemetry.</li>
+      </ul>
+    </section>
+
+    <!-- ==================== 2. GAME RULES ==================== -->
+    <section id="sec2" class="section-break">
+      <h1 class="section-title">2. Game Rules</h1>
+
+      <h2 class="sub-title">2.1 Controls (Desktop &amp; Mobile)</h2>
+      <table class="data-table">
+        <tr>
+          <th>Platform</th>
+          <th>Input Method</th>
+          <th>Action</th>
+        </tr>
+        <tr>
+          <td>Laptop / Desktop</td>
+          <td>Arrow Keys or W / A / S / D</td>
+          <td>Steer spacecraft in 8 directions inside the 600×700 arena</td>
+        </tr>
+        <tr>
+          <td>Laptop / Desktop</td>
+          <td>Mouse Drag on Canvas</td>
+          <td>Smoothly guide spacecraft above cursor</td>
+        </tr>
+        <tr>
+          <td>Mobile / Touch</td>
+          <td>On-Screen D-Pad (▲ ◀ ▶ ▼)</td>
+          <td>Multi-touch directional &amp; diagonal flight with haptic tap</td>
+        </tr>
+        <tr>
+          <td>All Platforms</td>
+          <td>P / Esc key or HUD ⏸ button</td>
+          <td>Pause or resume gameplay (freezes timer and entities)</td>
+        </tr>
+        <tr>
+          <td>All Platforms</td>
+          <td>M key or HUD 🔊 button</td>
+          <td>Mute or unmute Web Audio sound effects (saved persistently)</td>
+        </tr>
+      </table>
+
+      <h2 class="sub-title">2.2 Scoring, Combo, and Difficulty Rules</h2>
+      <ul>
+        <li><strong>Survival Scoring:</strong> The player earns <strong>+1 point every 0.5 seconds</strong> survived (doubled when the 2× Double Score power-up is active).</li>
+        <li><strong>Star Collection &amp; Combo (x2–x5):</strong> Catching a star awards <strong>+5 × combo</strong> points and <strong>+1 coin</strong> (+2 coins with the <em>Lucky Stars</em> perk). Catching consecutive stars within <strong>3.0 seconds</strong> increases the combo multiplier from x1 up to x5. Colliding with an asteroid resets the combo to x1.</li>
+        <li><strong>Difficulty Presets:</strong> Selected on the Launch screen and saved in <code>localStorage</code>:
+          <strong>Easy</strong> (4 lives, 0.8× asteroid speed, 1.25× spawn interval),
+          <strong>Normal</strong> (3 lives, 1.0× speed, 1.0× spawn interval), and
+          <strong>Hard</strong> (2 lives, 1.25× speed, 0.78× spawn interval).</li>
+        <li><strong>Lifeline Revive:</strong> Losing the final life triggers a 5-second frozen countdown. Spending coins (5, 10, 20 doubling per run; halved with <em>Phoenix Discount</em>) revives the ship with 2 lives, 3 seconds of invincibility, a free Shield, and clears active asteroids.</li>
+        <li><strong>Win Condition:</strong> Reaching <strong>Level 9 (The Black Hole)</strong> at 320+ points triggers the <em>"MISSION COMPLETE - YOU WIN!"</em> screen with choices to continue flying or finish the mission.</li>
+      </ul>
+
+      <h2 class="sub-title">2.3 Nine Planetary Zones &amp; Four Power-Ups</h2>
+      <div class="wf-grid-2">
+        <table class="data-table">
+          <tr><th>Level</th><th>Zone Name</th><th>Score</th></tr>
+          <tr><td>1</td><td>Earth Orbit</td><td>0+</td></tr>
+          <tr><td>2</td><td>The Moon</td><td>40+</td></tr>
+          <tr><td>3</td><td>Venus</td><td>80+</td></tr>
+          <tr><td>4</td><td>Mars</td><td>120+</td></tr>
+          <tr><td>5</td><td>Asteroid Belt</td><td>160+</td></tr>
+          <tr><td>6</td><td>Jupiter</td><td>200+</td></tr>
+          <tr><td>7</td><td>Saturn</td><td>240+</td></tr>
+          <tr><td>8</td><td>Neptune</td><td>280+</td></tr>
+          <tr><td>9</td><td>The Black Hole</td><td>320+</td></tr>
+        </table>
+
+        <table class="data-table">
+          <tr><th>Power-Up</th><th>Effect</th></tr>
+          <tr><td><strong>Shield (S)</strong></td><td>Blocks the next asteroid collision automatically.</td></tr>
+          <tr><td><strong>Magnet (M)</strong></td><td>Pulls nearby stars toward the ship for 7 seconds.</td></tr>
+          <tr><td><strong>Time Warp (T)</strong></td><td>Slows all falling asteroids to 48% speed for 6 seconds.</td></tr>
+          <tr><td><strong>Double Score (2×)</strong></td><td>Doubles all survival and star points for 8 seconds.</td></tr>
+        </table>
+      </div>
+
+      <h2 class="sub-title">2.4 Twelve Achievement Badges &amp; Rewards</h2>
+      <table class="data-table">
+        <tr><th>Badge</th><th>Unlock Condition</th><th>Reward Unlocked</th></tr>
+        <tr><td>🚀 First Flight</td><td>Complete first mission</td><td>Skin: Classic Mint (#5eead4)</td></tr>
+        <tr><td>🥉 Rookie Pilot</td><td>Reach 100 score in one run</td><td>Skin: Bronze Comet (#cd7f32)</td></tr>
+        <tr><td>🥈 Star Pilot</td><td>Reach 300 score in one run</td><td>Skin: Silver Arrow (#c8d0e4)</td></tr>
+        <tr><td>🥇 Space Ace</td><td>Reach 600 score in one run</td><td>Skin: Golden Hawk (#ffd700)</td></tr>
+        <tr><td>👑 Galaxy Legend</td><td>Reach 1000 score in one run</td><td>Skin: Galaxy Crown (Rainbow cycle)</td></tr>
+        <tr><td>🔴 Mars Explorer</td><td>Reach Level 4 (Mars)</td><td>Skin: Mars Red (#ff5d4a)</td></tr>
+        <tr><td>🪐 Jupiter Voyager</td><td>Reach Level 6 (Jupiter)</td><td>Perk: Jupiter Shield (Start with Shield)</td></tr>
+        <tr><td>🌌 Deep Space Hero</td><td>Reach Level 8 (Neptune)</td><td>Perk: Neptune Magnet (10s Start Magnet)</td></tr>
+        <tr><td>⭐ Star Collector</td><td>Collect 15 stars in one run</td><td>Perk: Lucky Stars (+1 extra coin/star)</td></tr>
+        <tr><td>🔥 Phoenix</td><td>Revive using Lifeline</td><td>Perk: Phoenix Discount (Half revive cost)</td></tr>
+        <tr><td>🛡️ Protected</td><td>Block an asteroid with Shield</td><td>Skin: Shield Blue (#00aaff)</td></tr>
+        <tr><td>💰 Space Tycoon</td><td>Hold 100+ coins in bank</td><td>Skin: Tycoon Green (#44ff88)</td></tr>
+      </table>
+    </section>
+
+    <!-- ==================== 3. GAME INTERFACE DESIGN ==================== -->
+    <section id="sec3" class="section-break">
+      <h1 class="section-title">3. Game Interface Design</h1>
+      <p>
+        The interface adopts a <em>Mission Control &amp; Deep Space</em> visual theme built around a high-contrast dark navy
+        nebula backdrop, glowing card borders, and bold geometric typography (<em>Chakra Petch</em>). Below are the digital
+        wireframes for all five application screens along with navigation, game loop, and data flow diagrams.
+      </p>
+
+      <div class="figure-box" id="fig1">
+        <div class="wf-frame">
+          <div class="wf-bar"><span>Splash Screen (index.html)</span><span>[Sound Toggle]</span></div>
+          <div class="wf-box">[ Telemetry Pill: Mission Control // Ready ]</div>
+          <div class="wf-box">[ Orbiting Rocket SVG Animation ]</div>
+          <div class="wf-box"><strong>GALAXY JOURNEY</strong><br />Short Mission Tagline<br /><strong>[ Start Journey Button ]</strong></div>
+        </div>
+        <div class="figure-caption">Figure 1: Wireframe of Intro Splash Screen (index.html)</div>
+      </div>
+
+      <div class="figure-box" id="fig2">
+        <div class="wf-frame">
+          <div class="wf-bar"><span>Galaxy Journey</span><span>[Sound Toggle]</span></div>
+          <div class="wf-grid-2">
+            <div>
+              <div class="wf-box"><strong>Pilot Telemetry</strong><br />[Name Input] [Save Pilot] · Rank Badge<br />2×2 Stats: Best Score | Coins | Badges | Ship</div>
+              <div class="wf-box"><strong>[ Launch Mission (play.html) ]</strong></div>
+              <div class="wf-grid-4">
+                <div class="wf-box">Awards</div>
+                <div class="wf-box">Guide</div>
+                <div class="wf-box">Shop (Soon)</div>
+                <div class="wf-box">Settings (Soon)</div>
+              </div>
+            </div>
+            <div class="wf-box"><strong>Top 5 Leaderboard</strong><br />#1 Name · Diff · Lvl · Score<br />#2 ... #5<br /><br />[Reset Progress Button]</div>
+          </div>
+        </div>
+        <div class="figure-caption">Figure 2: Wireframe of Mission Control Home Screen (home.html)</div>
+      </div>
+
+      <div class="figure-box" id="fig3">
+        <div class="wf-frame">
+          <div class="wf-bar"><span>Score | Zone | Lives | Best | Coins | Time</span><span>[⏸] [🔊] [🏠]</span></div>
+          <div class="wf-box" style="min-height: 95px;">
+            [ Power-Up Bars ] &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ Combo xN ]<br /><br />
+            <strong>600 × 700 HTML5 Canvas Arena</strong><br />
+            (Planet Backdrop, Stars, Rotating Asteroids, Player Ship)<br />
+            [ Overlays: Ready + Easy/Normal/Hard | Pause | Lifeline | Win | Game Over ]
+          </div>
+          <div style="text-align: center; font-size: 8pt; color: #475569;">Touch Devices Only (D-Pad Below Canvas / Left in Landscape):</div>
+          <div class="wf-dpad">
+            <div></div><div class="wf-key">▲</div><div></div>
+            <div class="wf-key">◀</div><div class="wf-key">✦</div><div class="wf-key">▶</div>
+            <div></div><div class="wf-key">▼</div><div></div>
+          </div>
+        </div>
+        <div class="figure-caption">Figure 3: Wireframe of Gameplay Screen with HUD &amp; Touch D-Pad (play.html)</div>
+      </div>
+
+      <div class="figure-box" id="fig4">
+        <div class="wf-frame">
+          <div class="wf-bar"><span>Awards &amp; Rewards</span><span>[Home] [Guide] [Play] [Sound]</span></div>
+          <div class="wf-box">Unlocked: X / 12 · Rank · Best · Equipped Ship &amp; Perk · [Progress Bar]</div>
+          <div class="wf-grid-4">
+            <div class="wf-box">🚀 First Flight</div>
+            <div class="wf-box">🥉 Rookie Pilot</div>
+            <div class="wf-box">🥈 Star Pilot</div>
+            <div class="wf-box">🔒 Locked...</div>
+          </div>
+          <div class="wf-box">[ Modal Popup on Click: Swatch Preview + "Equip and fly" / "Equip only" ]</div>
+        </div>
+        <div class="figure-caption">Figure 4: Wireframe of Awards Gallery &amp; Reward Modal (awards.html)</div>
+      </div>
+
+      <div class="figure-box" id="fig5">
+        <div class="wf-frame">
+          <div class="wf-bar"><span>Flight Guide</span><span>[Home] [Awards] [Play] [Sound]</span></div>
+          <div class="wf-grid-2">
+            <div class="wf-box">Cockpit Controls (Desktop + Touch)</div>
+            <div class="wf-box">4 Power-Ups Explained</div>
+            <div class="wf-box">Combo &amp; Lifeline Rules</div>
+            <div class="wf-box">Badges Intro + [Open Awards] [Start Flying]</div>
+          </div>
+          <div class="wf-box">9 Planet Zones Grid (Earth Orbit → The Black Hole)</div>
+        </div>
+        <div class="figure-caption">Figure 5: Wireframe of Flight Guide Screen (guide.html)</div>
+      </div>
+
+      <!-- Flowcharts (Inline SVG) -->
+      <div class="figure-box" id="fig6">
+        <svg viewBox="0 0 680 150" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+              <polygon points="0 0, 8 3, 0 6" fill="#0b1335" />
+            </marker>
+          </defs>
+          <rect x="15" y="55" width="120" height="42" rx="6" fill="#e2e8f0" stroke="#0b1335" stroke-width="1.5" />
+          <text x="75" y="80" text-anchor="middle" font-size="12" font-weight="bold">index.html</text>
+
+          <line x1="135" y1="76" x2="195" y2="76" stroke="#0b1335" stroke-width="1.5" marker-end="url(#arr)" />
+
+          <rect x="195" y="55" width="130" height="42" rx="6" fill="#cbd5e1" stroke="#0b1335" stroke-width="1.5" />
+          <text x="260" y="80" text-anchor="middle" font-size="12" font-weight="bold">home.html</text>
+
+          <line x1="325" y1="68" x2="430" y2="28" stroke="#0b1335" stroke-width="1.5" marker-end="url(#arr)" />
+          <line x1="325" y1="76" x2="430" y2="76" stroke="#0b1335" stroke-width="1.5" marker-end="url(#arr)" />
+          <line x1="325" y1="84" x2="430" y2="124" stroke="#0b1335" stroke-width="1.5" marker-end="url(#arr)" />
+
+          <rect x="430" y="10" width="210" height="36" rx="6" fill="#f8fafc" stroke="#0b1335" stroke-width="1.5" />
+          <text x="535" y="32" text-anchor="middle" font-size="12" font-weight="bold">play.html (Game Arena)</text>
+
+          <rect x="430" y="58" width="210" height="36" rx="6" fill="#f8fafc" stroke="#0b1335" stroke-width="1.5" />
+          <text x="535" y="80" text-anchor="middle" font-size="12" font-weight="bold">awards.html (12 Badges)</text>
+
+          <rect x="430" y="106" width="210" height="36" rx="6" fill="#f8fafc" stroke="#0b1335" stroke-width="1.5" />
+          <text x="535" y="128" text-anchor="middle" font-size="12" font-weight="bold">guide.html (Manual)</text>
+        </svg>
+        <div class="figure-caption">Figure 6: Page Navigation Flowchart</div>
+      </div>
+
+      <div class="figure-box" id="fig7">
+        <svg viewBox="0 0 680 140" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arr2" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+              <polygon points="0 0, 8 3, 0 6" fill="#0b1335" />
+            </marker>
+          </defs>
+          <rect x="10" y="45" width="90" height="40" rx="6" fill="#e2e8f0" stroke="#0b1335" stroke-width="1.5" />
+          <text x="55" y="69" text-anchor="middle" font-size="11" font-weight="bold">Launch</text>
+          <line x1="100" y1="65" x2="128" y2="65" stroke="#0b1335" stroke-width="1.5" marker-end="url(#arr2)" />
+
+          <rect x="128" y="45" width="110" height="40" rx="6" fill="#f8fafc" stroke="#0b1335" stroke-width="1.5" />
+          <text x="183" y="69" text-anchor="middle" font-size="11" font-weight="bold">update(dt)</text>
+          <line x1="238" y1="65" x2="266" y2="65" stroke="#0b1335" stroke-width="1.5" marker-end="url(#arr2)" />
+
+          <rect x="266" y="45" width="120" height="40" rx="6" fill="#f8fafc" stroke="#0b1335" stroke-width="1.5" />
+          <text x="326" y="69" text-anchor="middle" font-size="11" font-weight="bold">Collision/Score</text>
+          <line x1="386" y1="65" x2="414" y2="65" stroke="#0b1335" stroke-width="1.5" marker-end="url(#arr2)" />
+
+          <rect x="414" y="45" width="100" height="40" rx="6" fill="#f8fafc" stroke="#0b1335" stroke-width="1.5" />
+          <text x="464" y="69" text-anchor="middle" font-size="11" font-weight="bold">render()</text>
+
+          <!-- Loop back -->
+          <path d="M464 45 L464 16 L183 16 L183 45" fill="none" stroke="#0b1335" stroke-width="1.4" marker-end="url(#arr2)" />
+          <text x="326" y="12" text-anchor="middle" font-size="10">requestAnimationFrame Loop</text>
+
+          <line x1="514" y1="65" x2="545" y2="65" stroke="#0b1335" stroke-width="1.5" marker-end="url(#arr2)" />
+          <rect x="545" y="38" width="125" height="54" rx="6" fill="#cbd5e1" stroke="#0b1335" stroke-width="1.5" />
+          <text x="607" y="60" text-anchor="middle" font-size="10.5" font-weight="bold">Lifeline / Win</text>
+          <text x="607" y="76" text-anchor="middle" font-size="10.5" font-weight="bold">/ Game Over</text>
+        </svg>
+        <div class="figure-caption">Figure 7: Game Loop Flowchart</div>
+      </div>
+
+      <div class="figure-box" id="fig8">
+        <svg viewBox="0 0 680 120" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arr3" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+              <polygon points="0 0, 8 3, 0 6" fill="#0b1335" />
+            </marker>
+          </defs>
+          <rect x="20" y="38" width="145" height="44" rx="6" fill="#f8fafc" stroke="#0b1335" stroke-width="1.5" />
+          <text x="92" y="64" text-anchor="middle" font-size="12" font-weight="bold">js/game.js</text>
+
+          <line x1="165" y1="52" x2="245" y2="52" stroke="#0b1335" stroke-width="1.5" marker-end="url(#arr3)" />
+          <line x1="245" y1="68" x2="165" y2="68" stroke="#0b1335" stroke-width="1.5" marker-end="url(#arr3)" />
+
+          <rect x="245" y="34" width="175" height="52" rx="6" fill="#cbd5e1" stroke="#0b1335" stroke-width="1.5" />
+          <text x="332" y="56" text-anchor="middle" font-size="12" font-weight="bold">js/common.js</text>
+          <text x="332" y="73" text-anchor="middle" font-size="10">(loadData / saveData)</text>
+
+          <line x1="420" y1="52" x2="500" y2="52" stroke="#0b1335" stroke-width="1.5" marker-end="url(#arr3)" />
+          <line x1="500" y1="68" x2="420" y2="68" stroke="#0b1335" stroke-width="1.5" marker-end="url(#arr3)" />
+
+          <rect x="500" y="38" width="160" height="44" rx="6" fill="#e2e8f0" stroke="#0b1335" stroke-width="1.5" />
+          <text x="580" y="57" text-anchor="middle" font-size="11.5" font-weight="bold">localStorage</text>
+          <text x="580" y="72" text-anchor="middle" font-size="9.5">(galaxyJourneyData)</text>
+        </svg>
+        <div class="figure-caption">Figure 8: Application Data Flow Diagram</div>
+      </div>
+
+      <h2 class="sub-title">3.1 Colour Scheme Specification</h2>
+      <table class="data-table">
+        <tr><th>Colour Role</th><th>Hex / Value</th><th>Usage in Interface</th></tr>
+        <tr><td><span class="swatch-cell" style="background:#080b1f;"></span>Deep Navy Space</td><td><code>#080b1f</code></td><td>Primary HTML background and deep-space base</td></tr>
+        <tr><td><span class="swatch-cell" style="background:#0d1230;"></span>Card Nebula Navy</td><td><code>rgba(13,19,48,0.84)</code></td><td>HUD, Mission Control cards, and overlay dialogs</td></tr>
+        <tr><td><span class="swatch-cell" style="background:#5eead4;"></span>Mint Cyan</td><td><code>#5eead4</code></td><td>Primary CTA buttons, Shield power-up, glow borders</td></tr>
+        <tr><td><span class="swatch-cell" style="background:#ffb347;"></span>Amber Gold</td><td><code>#ffb347</code></td><td>Coins, combo counter, stars, Magnet power-up</td></tr>
+        <tr><td><span class="swatch-cell" style="background:#ff5d73;"></span>Coral Red</td><td><code>#ff5d73</code></td><td>Danger alerts, thruster flame, Double Score orb</td></tr>
+        <tr><td><span class="swatch-cell" style="background:#a78bfa;"></span>Nebula Violet</td><td><code>#a78bfa</code></td><td>Subtle nebula glow and Time Warp power-up</td></tr>
+        <tr><td><span class="swatch-cell" style="background:#f1f5f9;"></span>Starlight White</td><td><code>#f1f5f9</code></td><td>Primary high-contrast headings and HUD readouts</td></tr>
+      </table>
+    </section>
+
+    <!-- ==================== 4. TECHNOLOGY USED ==================== -->
+    <section id="sec4" class="section-break">
+      <h1 class="section-title">4. Technology Used</h1>
+      <p>
+        To strengthen core web fundamentals without relying on third-party frameworks or external engines, the project
+        is constructed entirely with native browser standards: HTML5, CSS3, and Vanilla JavaScript (ES6+).
+      </p>
+
+      <table class="data-table">
+        <tr>
+          <th>Technology</th>
+          <th>Where Used in Project</th>
+          <th>Why Used</th>
+        </tr>
+        <tr>
+          <td><strong>HTML5 Semantic Tags</strong> (<code>&lt;header&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;section&gt;</code>)</td>
+          <td><code>index.html</code>, <code>home.html</code>, <code>play.html</code>, <code>awards.html</code>, <code>guide.html</code></td>
+          <td>Provides clean document structure, accessibility landmarks, and maintainable multi-page layout.</td>
+        </tr>
+        <tr>
+          <td><strong>HTML5 Canvas 2D API</strong> (<code>&lt;canvas&gt;</code>)</td>
+          <td><code>#bg-canvas</code> in <code>common.js</code> and 600×700 <code>#game-canvas</code> in <code>game.js</code></td>
+          <td>Renders 60 FPS moving spacecraft, rotating polygon asteroids, glowing stars, planets, and confetti without image files.</td>
+        </tr>
+        <tr>
+          <td><strong>CSS3 Variables, Grid &amp; Flexbox</strong></td>
+          <td><code>css/style.css</code></td>
+          <td>Centralizes Deep Space colour tokens and builds responsive 1/2/4-column layouts across mobile and laptop screens.</td>
+        </tr>
+        <tr>
+          <td><strong>CSS3 Animations &amp; Media Queries</strong></td>
+          <td><code>css/style.css</code> (<code>@media (hover: none)</code>, <code>prefers-reduced-motion</code>)</td>
+          <td>Handles splash rocket launch, card shine sweeps, touch-only D-pad visibility, and accessibility compliance.</td>
+        </tr>
+        <tr>
+          <td><strong>JavaScript ES6+ (DOM &amp; Events)</strong></td>
+          <td><code>js/common.js</code>, <code>js/game.js</code>, inline page scripts</td>
+          <td>Drives HUD updates, overlays, modal popups, keyboard/mouse/multi-touch listeners, and game state transitions.</td>
+        </tr>
+        <tr>
+          <td><strong><code>requestAnimationFrame</code> &amp; Delta Time</strong></td>
+          <td><code>gameLoop()</code> in <code>js/game.js</code> and <code>drawFrame()</code> in <code>js/common.js</code></td>
+          <td>Synchronizes rendering with display refresh rates while keeping entity speed constant via clamped frame delta time (<code>dt</code>).</td>
+        </tr>
+        <tr>
+          <td><strong>Web Storage API (<code>localStorage</code> + JSON)</strong></td>
+          <td><code>loadData()</code> / <code>saveData()</code> in <code>js/common.js</code></td>
+          <td>Persists high scores, coins, difficulty, unlocked badges, equipped skins/perks, and Top-5 leaderboard across sessions.</td>
+        </tr>
+        <tr>
+          <td><strong>Web Audio API</strong></td>
+          <td><code>playTone()</code> / <code>playSound()</code> in <code>js/common.js</code></td>
+          <td>Synthesizes laser clicks, launch whoosh, coin chimes, crash impacts, and fanfares in real time without audio files.</td>
+        </tr>
+      </table>
+    </section>
+
+    <!-- ==================== 5. IMPLEMENTATION ==================== -->
+    <section id="sec5" class="section-break">
+      <h1 class="section-title">5. Implementation</h1>
+      <p>
+        The JavaScript architecture separates shared utilities (<code>js/common.js</code>) from gameplay simulation
+        (<code>js/game.js</code>). Key excerpts from the actual codebase are documented below.
+      </p>
+
+      <div class="snippet-head">Snippet 1: Frame-Rate Independent Game Loop (<code>js/game.js</code> — <code>gameLoop</code>)</div>
+      <pre><code>function gameLoop(now) {
+  if (!lastTime) lastTime = now;
+  const dt = Math.min((now - lastTime) / 1000, 0.05);
+  lastTime = now;
+
+  if (shakeIntensity &gt; 0) {
+    shakeIntensity = Math.max(0, shakeIntensity - dt * 38);
+  }
+
+  if (state === "playing") {
+    update(dt);
+  } else if (state === "win") {
+    updateParticlesAndConfetti(dt);
+  } else if (state === "lifeline") {
+    updateParticlesAndConfetti(dt);
+    lifelineTimeLeft -= dt;
+    lifelineTimerEl.textContent = Math.max(1, Math.ceil(lifelineTimeLeft));
+    if (lifelineTimeLeft &lt;= 0) {
+      triggerGameOver();
+    }
+  }
+
+  render();
+  requestAnimationFrame(gameLoop);
+}</code></pre>
+      <p><strong>Explanation:</strong> Computes clamped delta time (<code>dt</code> capped at <code>0.05s</code>) between frames so physics, survival timer, and lifeline countdown run consistently regardless of monitor refresh rate or tab switches.</p>
+
+      <div class="snippet-head">Snippet 2: Keyboard &amp; Multi-Touch D-Pad Event Listeners (<code>js/game.js</code>)</div>
+      <pre><code>window.addEventListener("keydown", (e) =&gt; {
+  keys[e.code] = true;
+  if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space"].includes(e.code)) {
+    e.preventDefault();
+  }
+  if (e.code === "KeyP" || e.code === "Escape") {
+    if (state === "playing" || state === "paused") togglePause();
+  } else if (e.code === "KeyM") {
+    const data = loadData();
+    data.muted = !data.muted;
+    saveData(data);
+    refreshMuteLabels();
+  }
+});
+
+dpadButtons.forEach((btn) =&gt; {
+  const key = btn.dataset.key;
+  btn.addEventListener("pointerdown", (e) =&gt; {
+    e.preventDefault();
+    if (state !== "playing" || !key) return;
+    activeDpadPointers.set(e.pointerId, { key, btn });
+    keys[key] = true;
+    btn.classList.add("active");
+  });
+});</code></pre>
+      <p><strong>Explanation:</strong> Uses <code>addEventListener</code> to map both physical keyboard keys and mobile touch D-pad pointers into the shared <code>keys</code> map, supporting diagonal flight and shortcut keys (<code>P/Esc</code>, <code>M</code>).</p>
+
+      <div class="snippet-head">Snippet 3: Euclidean Collision Detection via Pythagoras Theorem (<code>js/game.js</code> — <code>update</code>)</div>
+      <pre><code>const dist = Math.hypot(a.x - ship.x, a.y - ship.y);
+if (dist &lt; a.r * 0.86 + ship.r * 0.85 &amp;&amp; ship.invulnTimer &lt;= 0) {
+  asteroids.splice(i, 1);
+  handleCrash(a.x, a.y);
+}</code></pre>
+      <p><strong>Explanation:</strong> Calculates straight-line distance between asteroid and ship centers using <code>Math.hypot(dx, dy)</code>. When the distance falls below the combined hit radii outside invincibility, <code>handleCrash()</code> resolves Shield absorption or life loss.</p>
+
+      <div class="snippet-head">Snippet 4: Star Collection &amp; 3-Second Combo Multiplier (<code>js/game.js</code> — <code>collectStar</code>)</div>
+      <pre><code>function collectStar(x, y) {
+  combo = comboTimer &gt; 0 ? Math.min(5, combo + 1) : 1;
+  comboTimer = COMBO_WINDOW;
+  bestComboRun = Math.max(bestComboRun, combo);
+
+  addScore(5 * combo);
+  runStars += 1;
+
+  const data = loadData();
+  const coinGain = data.equippedPerk === "luckyStars" ? 2 : 1;
+  data.coins += coinGain;
+  runCoins += coinGain;
+  saveData(data);
+  playSound("coin");
+  evaluateBadges();
+}</code></pre>
+      <p><strong>Explanation:</strong> Collecting stars within 3 seconds increments <code>combo</code> up to <code>x5</code>, scales star points by <code>5 * combo</code>, adds 1 (or 2 with <em>Lucky Stars</em>) coins directly into <code>localStorage</code>, and checks badges immediately.</p>
+
+      <div class="snippet-head">Snippet 5: Planetary Level Progression &amp; Win Condition (<code>js/game.js</code> — <code>addScore</code>)</div>
+      <pre><code>const targetLevel = Math.min(9, Math.floor(score / 40) + 1);
+if (targetLevel &gt; level) {
+  level = targetLevel;
+  showLevelCelebration(level);
+  crossedMilestone = true;
+}
+
+if (level === 9 &amp;&amp; !winOverlayShown) {
+  hasWonRun = true;
+  winOverlayShown = true;
+  playSound("newrecord");
+  setState("win");
+}</code></pre>
+      <p><strong>Explanation:</strong> Advances planetary zones every 40 points up to Level 9 (<em>The Black Hole</em>), triggering level-up confetti and fanfare, and displaying the Win overlay once Level 9 is reached.</p>
+
+      <div class="snippet-head">Snippet 6: Persistent Save/Load &amp; Top-5 Leaderboard (<code>js/common.js</code> &amp; <code>js/game.js</code>)</div>
+      <pre><code>function loadData() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return cloneObj(DEFAULT_DATA);
+    const parsed = JSON.parse(raw);
+    return { ...cloneObj(DEFAULT_DATA), ...parsed };
+  } catch (err) {
+    return cloneObj(DEFAULT_DATA);
+  }
+}
+
+function saveData(data) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}</code></pre>
+      <p><strong>Explanation:</strong> Safely deserializes JSON from <code>localStorage</code> with default fallbacks so corrupted or older saves never crash the application, while <code>triggerGameOver()</code> sorts and trims the Top-5 leaderboard.</p>
+
+      <div class="snippet-head">Snippet 7: Automatic Badge &amp; Reward Unlocking (<code>js/common.js</code> — <code>checkBadges</code>)</div>
+      <pre><code>function unlockBadge(data, badgeId) {
+  const badge = BADGES.find((b) =&gt; b.id === badgeId);
+  if (!badge) return false;
+  const isNew = !data.unlockedBadges.includes(badgeId);
+  if (isNew) data.unlockedBadges.push(badgeId);
+
+  const reward = REWARDS[badge.rewardId];
+  if (reward &amp;&amp; reward.kind === "skin" &amp;&amp; !data.unlockedSkins.includes(reward.id)) {
+    data.unlockedSkins.push(reward.id);
+  }
+  if (reward &amp;&amp; reward.kind === "perk" &amp;&amp; !data.unlockedPerks.includes(reward.id)) {
+    data.unlockedPerks.push(reward.id);
+  }
+  return isNew;
+}</code></pre>
+      <p><strong>Explanation:</strong> Evaluates 12 milestone conditions and ensures unlocking any badge automatically grants its corresponding ship skin or perk without duplicate array entries.</p>
+
+      <div class="snippet-head">Snippet 8: Live DOM Manipulation for HUD &amp; Overlays (<code>js/game.js</code> — <code>updateHud</code> &amp; <code>setState</code>)</div>
+      <pre><code>function updateHud() {
+  const data = loadData();
+  const zone = ZONES[level - 1] || ZONES[0];
+  hudScoreEl.textContent = score;
+  hudLevelEl.textContent = "L" + level + " · " + zone.name;
+  hudLivesEl.textContent = "❤️".repeat(Math.max(0, lives)) || "💔";
+  hudBestEl.textContent = Math.max(data.bestScore, score);
+  hudCoinsEl.textContent = data.coins;
+  hudTimerEl.textContent = formatTime(survivalTime);
+}</code></pre>
+      <p><strong>Explanation:</strong> Updates HUD DOM text nodes (<code>textContent</code>) in real time for score, planetary zone, remaining hearts, high score, bank coins, and formatted <code>mm:ss</code> survival time.</p>
+
+      <div class="snippet-head">Snippet 9: Synthesized Sound Effects via Web Audio API (<code>js/common.js</code> — <code>playTone</code>)</div>
+      <pre><code>function playTone(freq, duration, type, volume, slideToFreq) {
+  const data = loadData();
+  if (data.muted) return;
+  const ctx = getAudioContext();
+  if (!ctx) return;
+
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = type || "sine";
+  osc.frequency.setValueAtTime(freq, ctx.currentTime);
+  if (slideToFreq) {
+    osc.frequency.exponentialRampToValueAtTime(slideToFreq, ctx.currentTime + duration);
+  }
+  gain.gain.setValueAtTime(volume || 0.12, ctx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.start();
+  osc.stop(ctx.currentTime + duration);
+}</code></pre>
+      <p><strong>Explanation:</strong> Creates an <code>OscillatorNode</code> and <code>GainNode</code> to ramp frequency and fade out smoothly, generating crisp sound effects with zero external audio files.</p>
+
+      <h2 class="sub-title">5.1 Teacher Requirement Mapping</h2>
+      <table class="data-table">
+        <tr>
+          <th>Teacher Requirement</th>
+          <th>Implemented In (Function / Feature)</th>
+          <th>File</th>
+        </tr>
+        <tr><td>HTML (Title, instructions, buttons, game area)</td><td><code>&lt;title&gt;</code>, <code>#overlay-ready</code>, <code>#game-canvas</code>, <code>guide.html</code></td><td><code>play.html</code>, <code>guide.html</code></td></tr>
+        <tr><td>CSS (Attractive, responsive)</td><td>Deep Space variables, Grid/Flexbox, <code>clamp()</code>, media queries</td><td><code>css/style.css</code></td></tr>
+        <tr><td>JS (Variables, functions, conditionals)</td><td><code>ZONES</code>, <code>update(dt)</code>, <code>handleCrash()</code>, <code>checkBadges()</code></td><td><code>js/game.js</code>, <code>js/common.js</code></td></tr>
+        <tr><td>At least 2 <code>addEventListener</code> calls</td><td>1) <code>window.addEventListener("keydown", ...)</code><br />2) <code>btn.addEventListener("pointerdown", ...)</code> &amp; <code>nameForm.addEventListener("submit", ...)</code></td><td><code>js/game.js</code>, <code>home.html</code></td></tr>
+        <tr><td>DOM Manipulation</td><td><code>updateHud()</code>, <code>updatePowerupHud()</code>, <code>renderLeaderboard()</code>, <code>renderAwards()</code></td><td><code>js/game.js</code>, <code>home.html</code>, <code>awards.html</code></td></tr>
+        <tr><td>Score System</td><td><code>addScore()</code>, <code>collectStar()</code>, 3s Combo x2–x5</td><td><code>js/game.js</code></td></tr>
+        <tr><td>Start / Restart / Reset</td><td><code>startGame()</code>, <code>resetRun()</code>, <code>resetAllProgress()</code></td><td><code>js/game.js</code>, <code>home.html</code>, <code>awards.html</code></td></tr>
+        <tr><td>Win / Lose / Game Over Message</td><td><code>#overlay-win</code> (Level 9), <code>#overlay-over</code> (<code>Result: WIN</code> / <code>GAME OVER</code>)</td><td><code>play.html</code>, <code>js/game.js</code></td></tr>
+        <tr><td>Bonus: Survival Timer</td><td><code>survivalTime</code> &amp; <code>formatTime()</code> (<code>#hud-timer</code>, <code>#over-time</code>)</td><td><code>js/game.js</code>, <code>play.html</code></td></tr>
+        <tr><td>Bonus: Multiple Difficulties</td><td><code>DIFFICULTIES</code> (Easy / Normal / Hard) &amp; <code>#diff-group</code></td><td><code>js/game.js</code>, <code>play.html</code></td></tr>
+        <tr><td>Bonus: Synthesized Sound</td><td><code>playTone()</code> &amp; <code>playSound()</code> (Web Audio API)</td><td><code>js/common.js</code></td></tr>
+        <tr><td>Bonus: <code>localStorage</code> High Score</td><td><code>loadData()</code>, <code>saveData()</code>, <code>bestScore</code> &amp; Top-5 Leaderboard</td><td><code>js/common.js</code>, <code>js/game.js</code></td></tr>
+        <tr><td>Bonus: Animations</td><td>Fast light-streak rockets, splash rocket launch, confetti, screen shake</td><td><code>js/common.js</code>, <code>js/game.js</code>, <code>css/style.css</code></td></tr>
+      </table>
+    </section>
+
+    <!-- ==================== 6. GAME SCREENSHOTS ==================== -->
+    <section id="sec6" class="section-break">
+      <h1 class="section-title">6. Game Screenshots</h1>
+      <p>Attach live browser screenshots captured during desktop and mobile testing in the placeholders below.</p>
+
+      <div class="screenshot-grid" id="fig9">
+        <div class="shot-wrap">
+          <div class="shot-slot">Screenshot yahan lagayein: Start screen</div>
+          <div class="figure-caption">Figure 9A: Intro Splash Screen (index.html)</div>
+        </div>
+        <div class="shot-wrap">
+          <div class="shot-slot">Screenshot yahan lagayein: Home screen</div>
+          <div class="figure-caption">Figure 9B: Mission Control Home Menu (home.html)</div>
+        </div>
+        <div class="shot-wrap">
+          <div class="shot-slot">Screenshot yahan lagayein: Gameplay</div>
+          <div class="figure-caption">Figure 9C: Active Gameplay &amp; HUD (play.html)</div>
+        </div>
+        <div class="shot-wrap">
+          <div class="shot-slot">Screenshot yahan lagayein: Level-up banner</div>
+          <div class="figure-caption">Figure 9D: Planetary Level-Up Banner &amp; Confetti</div>
+        </div>
+        <div class="shot-wrap">
+          <div class="shot-slot">Screenshot yahan lagayein: Lifeline popup</div>
+          <div class="figure-caption">Figure 9E: 5-Second Lifeline Revive Countdown</div>
+        </div>
+        <div class="shot-wrap">
+          <div class="shot-slot">Screenshot yahan lagayein: Winning screen</div>
+          <div class="figure-caption">Figure 9F: Level 9 Mission Complete — You Win!</div>
+        </div>
+        <div class="shot-wrap">
+          <div class="shot-slot">Screenshot yahan lagayein: Game over screen</div>
+          <div class="figure-caption">Figure 9G: Game Over Debrief &amp; Leaderboard Rank</div>
+        </div>
+        <div class="shot-wrap">
+          <div class="shot-slot">Screenshot yahan lagayein: Awards page</div>
+          <div class="figure-caption">Figure 9H: 12 Badges Gallery &amp; Equip Modal (awards.html)</div>
+        </div>
+        <div class="shot-wrap">
+          <div class="shot-slot">Screenshot yahan lagayein: Mobile view</div>
+          <div class="figure-caption">Figure 9I: Mobile 360px View with Touch D-Pad</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. TESTING ==================== -->
+    <section id="sec7" class="section-break">
+      <h1 class="section-title">7. Testing</h1>
+      <p>
+        Core logic and state transitions were verified through static syntax checks (<code>node --check</code>) and code
+        inspection, while runtime rendering and layout responsiveness are verified live in the browser.
+      </p>
+
+      <table class="data-table">
+        <tr>
+          <th>#</th>
+          <th>Test Case</th>
+          <th>Expected Outcome</th>
+          <th>Result</th>
+        </tr>
+        <tr><td>1</td><td>Arrow / WASD &amp; D-Pad movement</td><td>Ship moves smoothly in 8 directions and stays clamped inside 600×700 canvas.</td><td>Pass (Verified in Code)</td></tr>
+        <tr><td>2</td><td>Asteroid collision (<code>Math.hypot</code>)</td><td>Decreases 1 life, triggers 1.8s blink invincibility and decaying shake; Shield blocks hit.</td><td>Pass (Verified in Code)</td></tr>
+        <tr><td>3</td><td>Score &amp; 3s Star Combo</td><td>+1 pt / 0.5s; stars add +5×combo (x2–x5) and save coins immediately.</td><td>Pass (Verified in Code)</td></tr>
+        <tr><td>4</td><td>Difficulty presets (Easy / Normal / Hard)</td><td>Sets 4/3/2 lives, scales asteroid speed and spawn intervals, saves choice.</td><td>Pass (Verified in Code)</td></tr>
+        <tr><td>5</td><td>Survival Timer (<code>mm:ss</code>)</td><td>Advances only during <code>playing</code> state; pauses on Pause, Lifeline, and Win.</td><td>Pass (Verified in Code)</td></tr>
+        <tr><td>6</td><td>Lifeline revive countdown</td><td>5s countdown; deducts 5→10→20 coins, restores 2 lives + free Shield, clears asteroids.</td><td>Pass (Verified in Code)</td></tr>
+        <tr><td>7</td><td>Win condition (Level 9 Black Hole)</td><td>Displays <code>MISSION COMPLETE - YOU WIN!</code> and marks <code>Result: WIN</code> on debrief.</td><td>Pass (Verified in Code)</td></tr>
+        <tr><td>8</td><td>Badge &amp; auto-skin unlock</td><td><code>checkBadges()</code> unlocks badge and adds skin/perk to <code>unlockedSkins</code>/<code>unlockedPerks</code>.</td><td>Pass (Verified in Code)</td></tr>
+        <tr><td>9</td><td><code>localStorage</code> persistence &amp; Reset</td><td>Pilot name, coins, best score, leaderboard persist across reload; Reset clears all data.</td><td>To verify (Browser)</td></tr>
+        <tr><td>10</td><td>Mobile 360px &amp; Landscape 800×400 UI</td><td>Zero horizontal scroll, D-pad visible below (portrait) or left (landscape) inside 100dvh.</td><td>To verify (Browser)</td></tr>
+        <tr><td>11</td><td>Web Audio synthesis &amp; Mute state</td><td>Plays click, launch, coin, hit, and fanfare tones; <code>M</code> mutes across all pages.</td><td>To verify (Browser)</td></tr>
+      </table>
+    </section>
+
+    <!-- ==================== 8. CONCLUSION ==================== -->
+    <section id="sec8" class="section-break">
+      <h1 class="section-title">8. Conclusion &amp; Future Scope</h1>
+
+      <h2 class="sub-title">8.1 Key Learnings</h2>
+      <p>
+        Developing <em>Galaxy Journey</em> from scratch provided hands-on mastery over core front-end web engineering concepts:
+        real-time rendering on HTML5 <code>&lt;canvas&gt;</code>, writing frame-rate independent <code>requestAnimationFrame</code>
+        loops with delta time, managing DOM updates and multi-device events (<code>keydown</code>, <code>pointerdown</code>),
+        persisting complex JSON state in <code>localStorage</code>, synthesizing sound effects via the Web Audio API, building
+        mobile-first responsive CSS layouts, and publishing static sites using Git and GitHub Pages.
+      </p>
+
+      <h2 class="sub-title">8.2 Future Enhancements</h2>
+      <ul>
+        <li><strong>Ship Hangar Shop:</strong> Allow players to spend earned coins on extra premium ship skins.</li>
+        <li><strong>Daily Missions:</strong> Rotating daily challenges (e.g., collect 15 stars or reach Mars) with bonus coin payouts.</li>
+        <li><strong>Boss Asteroid Encounters:</strong> Periodic multi-hit boss hazards at planetary milestones (Jupiter and Black Hole).</li>
+        <li><strong>Cloud Leaderboard &amp; Multiplayer:</strong> Backend database integration for global high scores and co-op flight modes.</li>
+        <li><strong>Expanded Audio Suite:</strong> Optional ambient space soundtrack alongside procedural sound effects.</li>
+      </ul>
+    </section>
+
+    <!-- ==================== 9. REFERENCES ==================== -->
+    <section id="sec9" class="section-break">
+      <h1 class="section-title">9. References</h1>
+      <ol>
+        <li>MDN Web Docs — <em>Canvas API</em>: <a href="https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API">https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API</a></li>
+        <li>MDN Web Docs — <em>Web Audio API</em>: <a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API">https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API</a></li>
+        <li>MDN Web Docs — <em>Web Storage API (localStorage)</em>: <a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API">https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API</a></li>
+        <li>MDN Web Docs — <em>Window.requestAnimationFrame()</em>: <a href="https://developer.mozilla.org/en-US/docs/Web/API/window/requestAnimationFrame">https://developer.mozilla.org/en-US/docs/Web/API/window/requestAnimationFrame</a></li>
+        <li>W3Schools — <em>HTML, CSS, and JavaScript Tutorials</em>: <a href="https://www.w3schools.com/">https://www.w3schools.com/</a></li>
+        <li>Google Fonts — <em>Chakra Petch Typeface</em>: <a href="https://fonts.google.com/specimen/Chakra+Petch">https://fonts.google.com/specimen/Chakra+Petch</a></li>
+        <li>GitHub Docs — <em>GitHub Pages Documentation</em>: <a href="https://docs.github.com/en/pages">https://docs.github.com/en/pages</a></li>
+      </ol>
+    </section>
+  </div>
+</body>
+</html>
