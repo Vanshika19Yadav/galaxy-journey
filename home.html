@@ -133,6 +133,10 @@
           </ul>
         </aside>
       </div>
+
+      <div class="home-footer-actions">
+        <button type="button" class="btn btn-danger" id="btn-reset-progress">🗑 Reset all progress</button>
+      </div>
     </main>
   </div>
 
@@ -142,7 +146,7 @@
   <!-- Home Menu Logic -->
   <script>
     (function () {
-      const { loadData, saveData, getRank, getRewardInfo, playSound, showToast } = window.GalaxyCommon;
+      const { loadData, saveData, resetAllProgress, getRank, getRewardInfo, playSound, showToast } = window.GalaxyCommon;
 
       const nameDisplay = document.getElementById("pilot-display-name");
       const rankBadge = document.getElementById("pilot-rank-badge");
@@ -195,7 +199,14 @@
 
           const metaSpan = document.createElement("span");
           metaSpan.className = "lb-meta";
-          metaSpan.textContent = (entry.level ? "L" + entry.level + " · " : "") + (entry.date || "");
+          const diffLabel = entry.difficulty
+            ? entry.difficulty.charAt(0).toUpperCase() + entry.difficulty.slice(1)
+            : "";
+          const parts = [];
+          if (diffLabel) parts.push(diffLabel);
+          if (entry.level) parts.push("L" + entry.level);
+          if (entry.date) parts.push(entry.date);
+          metaSpan.textContent = parts.join(" · ");
 
           const scoreSpan = document.createElement("span");
           scoreSpan.className = "lb-score";
@@ -224,6 +235,15 @@
         playSound("click");
         renderHome();
         showToast("Pilot callsign updated to " + cleaned + "!");
+      });
+
+      document.getElementById("btn-reset-progress").addEventListener("click", () => {
+        const confirmed = window.confirm("Reset all coins, best score, leaderboard, and unlocked badges?");
+        if (!confirmed) return;
+        resetAllProgress();
+        playSound("click");
+        renderHome();
+        showToast("All progress reset to fresh Cadet profile.");
       });
 
       renderHome();

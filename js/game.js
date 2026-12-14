@@ -33,23 +33,28 @@
   const hudLivesEl = document.getElementById("hud-lives");
   const hudBestEl = document.getElementById("hud-best");
   const hudCoinsEl = document.getElementById("hud-coins");
+  const hudTimerEl = document.getElementById("hud-timer");
   const btnPause = document.getElementById("btn-pause");
 
   const overlayReady = document.getElementById("overlay-ready");
   const overlayPaused = document.getElementById("overlay-paused");
   const overlayLifeline = document.getElementById("overlay-lifeline");
+  const overlayWin = document.getElementById("overlay-win");
   const overlayOver = document.getElementById("overlay-over");
 
   const readyPilotEl = document.getElementById("ready-pilot");
   const readyBestEl = document.getElementById("ready-best");
+  const diffButtons = document.querySelectorAll(".diff-btn");
   const lifelineTimerEl = document.getElementById("lifeline-timer");
   const lifelineCoinsEl = document.getElementById("lifeline-coins");
   const btnRevive = document.getElementById("btn-revive");
   const btnNoThanks = document.getElementById("btn-no-thanks");
+  const overResultEl = document.getElementById("over-result");
   const overHighScorePill = document.getElementById("over-highscore-pill");
   const overScoreEl = document.getElementById("over-score");
   const overBestEl = document.getElementById("over-best");
   const overCoinsEl = document.getElementById("over-coins");
+  const overTimeEl = document.getElementById("over-time");
   const overZoneEl = document.getElementById("over-zone");
   const overLbMsgEl = document.getElementById("over-leaderboard-msg");
   const overRewardsLink = document.getElementById("over-rewards-link");
@@ -99,19 +104,29 @@
     double: { label: "2× Score", color: "#ff5d73", duration: 8 }
   };
 
+  const DIFFICULTIES = {
+    easy: { label: "Easy", lives: 4, speedMult: 0.8, spawnMult: 1.25 },
+    normal: { label: "Normal", lives: 3, speedMult: 1.0, spawnMult: 1.0 },
+    hard: { label: "Hard", lives: 2, speedMult: 1.25, spawnMult: 0.78 }
+  };
+
   // --- 3. GAME STATE VARIABLES ---
-  let state = "ready"; // "ready" | "playing" | "paused" | "lifeline" | "over"
+  let state = "ready"; // "ready" | "playing" | "paused" | "lifeline" | "win" | "over"
   let lastTime = 0;
 
   let score = 0;
   let scoreTickTimer = 0;
   let elapsedTime = 0;
+  let survivalTime = 0;
+  let currentDifficulty = "normal";
   let lives = 3;
   let level = 1;
   let runCoins = 0;
   let runStars = 0;
   let initialBestScore = 0;
   let newRecordShown = false;
+  let hasWonRun = false;
+  let winOverlayShown = false;
   let runNewBadges = [];
 
   // Lifeline & Shake state
@@ -213,30 +228,53 @@
     overlayReady.hidden = state !== "ready";
     overlayPaused.hidden = state !== "paused";
     overlayLifeline.hidden = state !== "lifeline";
+    overlayWin.hidden = state !== "win";
     overlayOver.hidden = state !== "over";
     btnPause.textContent = state === "paused" ? "▶" : "⏸";
     btnPause.disabled = state !== "playing" && state !== "paused";
   }
 
+  function formatTime(seconds) {
+    const total = Math.max(0, Math.floor(seconds));
+    const mins = String(Math.floor(total / 60)).padStart(2, "0");
+    const secs = String(total % 60).padStart(2, "0");
+    return mins + ":" + secs;
+  }
+
+  function refreshDifficultyButtons(activeDiff) {
+    diffButtons.forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.diff === activeDiff);
+    });
+  }
+
   function refreshReadyScreen() {
     const data = loadData();
+    currentDifficulty = DIFFICULTIES[data.difficulty] ? data.difficulty : "normal";
+    refreshDifficultyButtons(currentDifficulty);
     readyPilotEl.textContent = (data.pilotName || "").trim() || "Pilot";
     readyBestEl.textContent = data.bestScore;
     hudBestEl.textContent = data.bestScore;
     hudCoinsEl.textContent = data.coins;
+    hudTimerEl.textContent = "00:00";
   }
 
   function resetRun() {
     const data = loadData();
+    currentDifficulty = DIFFICULTIES[data.difficulty] ? data.difficulty : "normal";
+    const diffCfg = DIFFICULTIES[currentDifficulty];
+
     score = 0;
     scoreTickTimer = 0;
     elapsedTime = 0;
-    lives = 3;
+    survivalTime = 0;
+    lives = diffCfg.lives;
     level = 1;
     runCoins = 0;
     runStars = 0;
     initialBestScore = data.bestScore;
     newRecordShown = false;
+    hasWonRun = false;
+    winOverlayShown = false;
     runNewBadges = [];
 
     revivesThisRun = 0;
@@ -320,6 +358,7 @@
     hudLivesEl.textContent = "❤️".repeat(Math.max(0, lives)) || "💔";
     hudBestEl.textContent = displayBest;
     hudCoinsEl.textContent = data.coins;
+    hudTimerEl.textContent = formatTime(survivalTime);
 
     if (combo > 1 && comboTimer > 0) {
       comboBoxEl.classList.add("active");
@@ -420,10 +459,11 @@
 
   // --- 8. ENTITY SPAWNERS ---
   function spawnAsteroid() {
+    const diffCfg = DIFFICULTIES[currentDifficulty] || DIFFICULTIES.normal;
     const r = Math.random() * 20 + 16;
     const isEasyIntro = elapsedTime < 20;
     const baseSpeed = isEasyIntro ? 130 : 175 + level * 22 + Math.min(110, elapsedTime * 1.4);
-    const speed = baseSpeed + Math.random() * 65;
+    const speed = (baseSpeed + Math.random() * 65) * diffCfg.speedMult;
 
     const points = [];
     const sides = 7 + Math.floor(Math.random() * 3);
@@ -511,6 +551,14 @@
     ) {
       evaluateBadges();
     }
+
+    // Win Condition: Reaching Level 9 (The Black Hole) opens Win overlay once per run
+    if (level === 9 && !winOverlayShown) {
+      hasWonRun = true;
+      winOverlayShown = true;
+      playSound("newrecord");
+      setState("win");
+    }
   }
 
   function updateParticlesAndConfetti(dt) {
@@ -534,6 +582,7 @@
 
   function update(dt) {
     elapsedTime += dt;
+    survivalTime += dt;
 
     if (tutorialHideTimer > 0) {
       tutorialHideTimer -= dt;
@@ -599,10 +648,12 @@
       ship.invulnTimer = Math.max(0, ship.invulnTimer - dt);
     }
 
+    const diffCfg = DIFFICULTIES[currentDifficulty] || DIFFICULTIES.normal;
     const isEasyIntro = elapsedTime < 20;
-    const spawnInterval = isEasyIntro
+    const baseInterval = isEasyIntro
       ? 0.98
       : Math.max(0.32, 0.88 - level * 0.055 - Math.min(0.18, elapsedTime * 0.002));
+    const spawnInterval = baseInterval * diffCfg.spawnMult;
 
     asteroidSpawnTimer -= dt;
     if (asteroidSpawnTimer <= 0) {
@@ -818,6 +869,7 @@
       name: cleanPilot,
       score: score,
       level: level,
+      difficulty: currentDifficulty,
       date: new Date().toISOString().slice(0, 10)
     };
 
@@ -836,10 +888,13 @@
     });
 
     const zone = ZONES[level - 1] || ZONES[0];
+    overResultEl.textContent = hasWonRun ? "Result: WIN" : "Result: GAME OVER";
+    overResultEl.classList.toggle("win", hasWonRun);
     overHighScorePill.hidden = !isNewBest;
     overScoreEl.textContent = score;
     overBestEl.textContent = data.bestScore;
     overCoinsEl.textContent = "+" + runCoins;
+    overTimeEl.textContent = formatTime(survivalTime);
     overZoneEl.textContent = "L" + level + " · " + zone.name;
 
     overLbMsgEl.textContent = rankIndex <= 5
@@ -1068,6 +1123,8 @@
 
     if (state === "playing") {
       update(dt);
+    } else if (state === "win") {
+      updateParticlesAndConfetti(dt);
     } else if (state === "lifeline") {
       updateParticlesAndConfetti(dt);
       lifelineTimeLeft -= dt;
@@ -1178,10 +1235,29 @@
     releaseDpadPointer(e.pointerId);
   });
 
+  diffButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const selected = btn.dataset.diff;
+      if (!DIFFICULTIES[selected]) return;
+      const data = loadData();
+      data.difficulty = selected;
+      saveData(data);
+      currentDifficulty = selected;
+      refreshDifficultyButtons(selected);
+      playSound("click");
+    });
+  });
+
   document.getElementById("btn-launch").addEventListener("click", startGame);
   document.getElementById("btn-resume").addEventListener("click", togglePause);
   document.getElementById("btn-restart-pause").addEventListener("click", startGame);
   document.getElementById("btn-play-again").addEventListener("click", startGame);
+  document.getElementById("btn-win-continue").addEventListener("click", () => {
+    ship.invulnTimer = 1.5;
+    playSound("click");
+    setState("playing");
+  });
+  document.getElementById("btn-win-finish").addEventListener("click", triggerGameOver);
   btnRevive.addEventListener("click", revivePlayer);
   btnNoThanks.addEventListener("click", triggerGameOver);
   btnPause.addEventListener("click", togglePause);

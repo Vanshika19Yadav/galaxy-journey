@@ -12,6 +12,7 @@
 
   const DEFAULT_DATA = {
     pilotName: "Space Cadet",
+    difficulty: "normal",
     muted: false,
     tutorialSeen: false,
     coins: 0,
@@ -124,6 +125,7 @@
       if (!Array.isArray(merged.unlockedPerks)) merged.unlockedPerks = [];
       if (!Array.isArray(merged.unlockedBadges)) merged.unlockedBadges = [];
       if (!Array.isArray(merged.leaderboard)) merged.leaderboard = [];
+      if (!["easy", "normal", "hard"].includes(merged.difficulty)) merged.difficulty = "normal";
 
       return merged;
     } catch (err) {

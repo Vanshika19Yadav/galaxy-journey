@@ -38,6 +38,10 @@
           <span class="hud-label">Coins</span>
           <span id="hud-coins" class="text-amber">0</span>
         </div>
+        <div class="hud-item">
+          <span class="hud-label">Time</span>
+          <span id="hud-timer" class="text-mint">00:00</span>
+        </div>
       </div>
 
       <div class="hud-actions">
@@ -88,11 +92,16 @@
         <div class="card overlay-card">
           <span class="section-label">Pre-Flight Check</span>
           <h1 style="font-size: 1.75rem; margin-bottom: 0.4rem;">Ready for Launch</h1>
-          <p style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 0.9rem;">
+          <p style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 0.65rem;">
             Pilot: <strong id="ready-pilot" class="text-mint">Space Cadet</strong> · Best: <strong id="ready-best" class="text-amber">0</strong>
           </p>
-          <p style="font-size: 0.84rem; color: var(--text-muted);">
-            Controls: Arrow Keys / WASD or Finger Drag · <strong>P/Esc</strong> Pause · <strong>M</strong> Mute
+          <div class="diff-group" id="diff-group" role="group" aria-label="Select Difficulty">
+            <button type="button" class="diff-btn" data-diff="easy">Easy</button>
+            <button type="button" class="diff-btn active" data-diff="normal">Normal</button>
+            <button type="button" class="diff-btn" data-diff="hard">Hard</button>
+          </div>
+          <p style="font-size: 0.82rem; color: var(--text-muted);">
+            Controls: Arrow Keys / WASD / Touch D-Pad · <strong>P/Esc</strong> Pause · <strong>M</strong> Mute
           </p>
           <div class="overlay-actions">
             <button type="button" class="btn btn-primary" id="btn-launch">🚀 Launch</button>
@@ -134,11 +143,29 @@
         </div>
       </section>
 
-      <!-- OVERLAY 4: GAME OVER -->
+      <!-- OVERLAY 4: WIN (Reached Level 9 - The Black Hole) -->
+      <section class="game-overlay" id="overlay-win" hidden>
+        <div class="card overlay-card">
+          <span class="section-label">Level 9 Reached · The Black Hole</span>
+          <h2 style="font-size: 1.65rem; color: var(--accent-mint); margin-bottom: 0.4rem;">
+            MISSION COMPLETE - YOU WIN!
+          </h2>
+          <p style="font-size: 0.9rem; color: var(--text-muted);">
+            You navigated every planetary zone in the galaxy! Keep flying for a higher score or finish your mission now.
+          </p>
+          <div class="overlay-actions">
+            <button type="button" class="btn btn-primary" id="btn-win-continue">🚀 Continue flying</button>
+            <button type="button" class="btn btn-amber" id="btn-win-finish">🏁 Finish mission</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- OVERLAY 5: GAME OVER -->
       <section class="game-overlay" id="overlay-over" hidden>
         <div class="card overlay-card">
-          <span class="section-label" style="color: var(--accent-coral);">Hull Integrity Lost</span>
-          <h2 style="font-size: 1.75rem; margin-bottom: 0.35rem;">Mission Complete</h2>
+          <span class="section-label" style="color: var(--accent-coral);">Flight Debrief</span>
+          <h2 style="font-size: 1.75rem; margin-bottom: 0.2rem;">Mission Complete</h2>
+          <div class="result-callout" id="over-result">Result: GAME OVER</div>
           <div class="high-score-pill" id="over-highscore-pill" hidden>🏆 New High Score!</div>
 
           <div class="overlay-stats">
@@ -155,10 +182,13 @@
               <span class="stat-label">Coins Earned</span>
             </div>
             <div class="stat-box">
-              <span class="stat-value text-coral" id="over-zone">L1</span>
-              <span class="stat-label">Max Zone</span>
+              <span class="stat-value text-mint" id="over-time">00:00</span>
+              <span class="stat-label">Time Survived</span>
             </div>
           </div>
+          <p style="font-size: 0.84rem; color: var(--text-muted); margin-bottom: 0.35rem;">
+            Max Zone: <strong id="over-zone" class="text-coral">L1</strong>
+          </p>
 
           <div class="rank-callout" id="over-leaderboard-msg">You are #1 on the leaderboard!</div>
           <a href="awards.html" class="rank-callout reward-callout" id="over-rewards-link" hidden>

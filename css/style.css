@@ -1101,6 +1101,53 @@ body.play.is-playing #game-canvas {
   margin-bottom: 0.45rem;
 }
 
+.diff-group {
+  display: flex;
+  justify-content: center;
+  gap: 0.45rem;
+  margin: 0.75rem 0 0.5rem;
+  flex-wrap: wrap;
+}
+
+.diff-btn {
+  min-height: 44px;
+  padding: 0.4rem 0.9rem;
+  border-radius: 10px;
+  border: 1.5px solid var(--border-subtle);
+  background: var(--bg-input);
+  color: var(--text-muted);
+  font-weight: 700;
+  font-size: 0.84rem;
+  text-transform: uppercase;
+  transition: border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.diff-btn.active {
+  border-color: var(--accent-mint);
+  background: rgba(94, 234, 212, 0.18);
+  color: var(--accent-mint);
+  box-shadow: var(--glow-mint);
+}
+
+.result-callout {
+  font-size: 0.96rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-coral);
+  margin-bottom: 0.45rem;
+}
+
+.result-callout.win {
+  color: var(--accent-mint);
+}
+
+.home-footer-actions {
+  margin-top: 1.15rem;
+  display: flex;
+  justify-content: flex-end;
+}
+
 .lifeline-countdown {
   font-size: clamp(2.4rem, 9vw, 3.4rem);
   font-weight: 700;
